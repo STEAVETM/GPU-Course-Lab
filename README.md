@@ -54,7 +54,24 @@ python -B -m unittest discover -s checks -v
 
 ## 测试模型数据
 
-待审核后补充。
+| 简单卷 · 100 题 | 思考 | 全对题数 | 正确率 | 单选 / 36 | 不定项 / 39 | CANN / 25 | 总分 / 100 | 平均每题 | 逐题图 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Qwen3-4B-Instruct-2507 · Q4_K_M | Off | 81 | 81.0% | 29.4 | 32 | 0 | 61.4 | 6.03 秒 | [查看](results/qwen3-4b-100.png) |
+| Inkling 2 Mini · oQ4e-MTP | Off | 94 | 94.0% | 33 | 39 | 20 | 92 | 7.84 秒 | [查看](results/inkling-off-100.png) |
+| Inkling 2 Mini · oQ4e-MTP | Medium | 99 | 99.0% | 35.4 | 39 | 25 | 99.4 | 24.56 秒 | [查看](results/inkling-medium-100.png) |
+
+| 困难卷与 CUDA 附卷 · 330 题 | 思考 | 全对题数 | 正确率 | 困难卷 / 460 | CUDA / 150 | 总分 / 610 | 平均每题 | 逐题图 |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| Qwen3-4B-Instruct-2507 · Q4_K_M | Off | 241 | 73.0% | 351 | 76 | 427 | 9.70 秒 | [查看](results/qwen3-4b-330.png) |
+| Inkling 2 Mini · oQ4e-MTP | Off | 305 | 92.4% | 432 | 139 | 571 | 9.03 秒 | [查看](results/inkling-off-330.png) |
+| Inkling 2 Mini · oQ4e-MTP | Medium（分批合并） | 311 | 94.2% | 438 | 135 | 573 | 33.17 秒 | [查看](results/inkling-medium-330.png) |
+
+| 统计项 | 口径 |
+|---|---|
+| 正确率 | 满分题数除以总题数。部分得分只计入分数，不计入全对题数。 |
+| 运行环境 | Qwen3 使用 Windows、RTX 4060 和 llama.cpp。Inkling 使用 Mac mini M4 Pro、24 GiB 统一内存和 oMLX。 |
+| 评测范围 | 数据来自接入课程资料和工具的答题系统。各轮资料库、工具策略和硬件有差异，仓库默认模拟后端仅用于验证流程。 |
+| 330 题 Medium | 按题组采用补测结果，其余保留原轮成绩。平均每题耗时按计分记录计算。 |
 
 ## 使用许可
 
