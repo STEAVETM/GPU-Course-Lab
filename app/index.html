@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU 架构与编程 · 练习台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#142c3f;font:16px/1.65 system-ui,sans-serif}main{width:min(730px,92%);margin:7vh auto}header,footer{display:flex;align-items:center;justify-content:space-between}small{color:#24675c;font-weight:650}h1{margin:.4em 0 1em;font-size:clamp(26px,5vw,36px)}form,section{padding:24px;background:white;border:1px solid #dce3e8;border-radius:16px}textarea,button{font:inherit;border-radius:8px}textarea{padding:14px;width:100%;margin:10px 0;resize:vertical;border:1px solid #bccbd3}button{background:#14655b;color:white;border:none;padding:9px 25px;cursor:pointer}button:disabled{opacity:.55}section{margin-top:18px}p,pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;color:#136357}pre{font:14px/1.65 monospace;background:#eef4f5;padding:15px}footer{gap:16px;color:#536574;font-size:14px}
+</style>
+<main>
+<header><small>GPU COURSE LAB</small><small>本机练习台</small></header>
+<h1>GPU 架构与编程</h1>
+<form><label for="q">题目</label><textarea id="q" required rows="7" maxlength="16000" placeholder="输入问题，或粘贴包含选项和代码的题面"></textarea>
+<footer><span id="hint" role="status">输入后可查看模型收到的内容</span><button>提交问题</button></footer></form>
+<section hidden><strong>回复</strong><p></p><details><summary>查看模型输入</summary><pre></pre></details></section>
+</main>
+<script>
+const get=s=>document.querySelector(s);
+get('form').onsubmit=async e=>{
+ e.preventDefault();get('button').disabled=true;get('section').hidden=true;get('#hint').textContent='处理中…';
+ try{
+  const res=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:get('#q').value})});
+  const r=await res.json();if(!res.ok)throw Error(r.error||'请求失败');
+  get('#hint').textContent='已附资料 '+r.count+' 条';get('p').textContent=r.reply;get('pre').textContent=r.prompt;get('section').hidden=false;
+ }catch(err){get('#hint').textContent=err.message}
+ finally{get('button').disabled=false}
+};
+</script>
+</html>

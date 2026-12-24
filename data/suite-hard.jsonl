@@ -1,0 +1,300 @@
+{"question": "【单选】WMMA 中调用 mma_sync(D,A,B,C) 的抽象数学含义是？\nA. D=A+B+C\nB. D=A×B+C\nC. D=A+B×C\nD. D=A×B×C", "answer": "B"}
+{"question": "【单选】非负 lane i 依次为 0 至 7。将 i 右移 1 位，为什么不能以单个固定整数步长表示该序列？\nA. 相邻差值在 0 与 1 之间变化\nB. 每个结果都不是整数\nC. 所有输出均为负数\nD. 步长恒为 2", "answer": "A"}
+{"question": "【单选】将 y 更新为 αAx+βy，A 是稠密矩阵、x 与 y 是向量。按 BLAS 分级应使用哪个例程族？\nA. AXPY\nB. GEMM\nC. GEMV\nD. DOT", "answer": "C"}
+{"question": "【单选】有向边 S→U、U→V、U→W、V→X、W→X、X→E，唯一入口 S。X 的直接支配者是？\nA. W\nB. U\nC. X\nD. V", "answer": "B"}
+{"question": "【单选】单出口图中，节点 P 可直接到出口 E，也可先经 Q 再到 E，只有这些边。哪个节点严格后支配 P？\nA. P\nB. 没有节点\nC. E\nD. Q", "answer": "C"}
+{"question": "【单选】一个一维输出块的首项全局坐标是 96，模板半径 3，含两侧晕区的共享输入从 0 编号。共享下标 5 对应哪个全局坐标？\nA. 91\nB. 104\nC. 98\nD. 101", "answer": "C"}
+{"question": "【单选】四分区按 128 B 粒度交错。连续 64 次请求地址是 512t，t 从 0 至 63。只命中几个分区？\nA. 1\nB. 3\nC. 4\nD. 2", "answer": "A"}
+{"question": "【单选】一次分块步骤加载两块 16×16 的 FP32 输入，每个元素 4 字节，计算 16³ 次乘加，忽略输出流量，乘加计 2 FLOP。强度为？\nA. 8 FLOP/B\nB. 4 FLOP/B\nC. 16 FLOP/B\nD. 2 FLOP/B", "answer": "B"}
+{"question": "【单选】一 SM 限 6 块、1536 线程、64 KiB 共享内存。每块 320 线程和 12 KiB 共享，其他资源充分。限制驻留块数的资源是？\nA. 三者均不是\nB. 硬件块数上限\nC. 线程数\nD. 共享内存", "answer": "C"}
+{"question": "【单选】按行计算 Softmax，将越界列用一个哨兵值填充后一起求最大值和指数和。有效列有限且非空，最合适的哨兵为何值？\nA. 负无穷\nB. 最大有效值\nC. 正无穷\nD. 零", "answer": "A"}
+{"question": "【单选】图像 41 列、17 行，用最小的 (16,8) 块网格覆盖。右下末块有几个线程对应有效像素？\nA. 9\nB. 25\nC. 17\nD. 72", "answer": "A"}
+{"question": "【单选】每束独立预留 10 项分支栈，每项含 32 位掩码和两个 24 位地址。按紧凑存放，40 束共多少字节？\nA. 4000\nB. 32000\nC. 800\nD. 2800", "answer": "A"}
+{"question": "【单选】一个块合作装入 20 列 14 行连续输入，只计算窗口完整落在本块的输出。滤波窗口宽 5、高 3，步长 1，产出多少项？\nA. 160\nB. 192\nC. 180\nD. 240", "answer": "B"}
+{"question": "【单选】长度 15 的实输入用 R2C 变换，只保留非冗余半谱含直流。每批有几个复数输出？\nA. 15\nB. 8\nC. 16\nD. 7", "answer": "B"}
+{"question": "【单选】一个主机线程先选设备 0 并 cudaMalloc 得到 p，随后切到设备 1。未启用对等访问或托管。关于原分配哪项正确？\nA. 自动获得两份副本\nB. 切换时自动释放\nC. 自动迁到设备 1\nD. 仍属于设备 0", "answer": "D"}
+{"question": "【单选】采用优先行命中、命中中按先来先服务的简化调度。当前打开行 3，队列从旧到新为 甲(行2)、乙(行3)、丙(行3)、丁(行9)。优先选谁？\nA. 乙\nB. 甲\nC. 丁\nD. 丙", "answer": "A"}
+{"question": "【单选】传统单晶体管单电容 DRAM 的位线感测后还需恢复单元电荷，主要原因是什么？\nA. 寄存器文件要求全束同时写回\nB. 每个缓存行强制归零\nC. 每次访问都必须切换进程\nD. 读出过程扰动电容原有电荷", "answer": "D"}
+{"question": "【单选】设备上有一幅按行存放的 float 图像。核函数裁出矩形并水平翻转，主机随后只下载其中几列。行距参数均以字节计，float 占 4 B。\n```cpp\n__global__ void flipROI(const float *src, size_t sp,\n                        float *dst, size_t dp,\n                        int x0, int y0, int w, int h) {\n    int x = blockIdx.x * blockDim.x + threadIdx.x;\n    int y = blockIdx.y * blockDim.y + threadIdx.y;\n    if (x >= w || y >= h) return;\n    const char *base = (const char *)src;\n    const float *s = (const float *)(base + (y0+y)*sp);\n    float *d = (float *)((char *)dst + y*dp);\n    int sx = x0 + w - 1 - x;\n    d[x] = s[sx];\n}\nvoid sample(const float *src, float *dst, float *out) {\n    dim3 block(8,4), grid(2,2);\n    flipROI<<<grid,block>>>(src,160,dst,64,5,2,11,5);\n    cudaDeviceSynchronize();\n    cudaMemcpy2D(out, 5*sizeof(float), dst+2, 64,\n                 5*sizeof(float), 5, cudaMemcpyDeviceToHost);\n}\n```\n各缓冲均足够且互不重叠，调用成功。out 是紧密的一维数组，下标从 0 开始。out[17] 所对应的原始样本首字节，相对 src 起始地址的偏移是多少？\nA. 780 B\nB. 852 B\nC. 844 B\nD. 812 B", "answer": "C"}
+{"question": "【单选】图有 80 个像素，按整幅 R、整幅 G、整幅 B 分平面连续存放。像素索引 12 的 B 在哪个零基元素位置？\nA. 38\nB. 172\nC. 92\nD. 240", "answer": "B"}
+{"question": "【单选】单个 warp 内所有 lane 均读取相同的标量参数 s，计算 2s+5，无分支且不溢出。优先将结果标记为什么？\nA. 非零斜率仿射值\nB. 不可计算值\nC. 必然离散的向量值\nD. 统一值", "answer": "D"}
+{"question": "【单选】链路每秒发送 10 Gbit 原始位，采用 8b/10b 编码，无其他开销。净字节率为多少十进制 GB/s？\nA. 8\nB. 1\nC. 10\nD. 1.25", "answer": "B"}
+{"question": "【单选】方程组使用部分选主元法，在当前列尚可选的元素为 0.0001、−4、3，优先把哪项换到主元位置？\nA. 3\nB. −4\nC. 三者随机等概率\nD. 0.0001", "answer": "B"}
+{"question": "【单选】连续处理 500 个任务，甲首项 9 ms、此后每 1 ms 完成一项，乙首项 3 ms、此后每 2 ms 一项。哪个判断正确？\nA. 乙先完成首项，甲先完成整批\nB. 乙两项都更快\nC. 甲两项都更快\nD. 整批用时相同", "answer": "A"}
+{"question": "【单选】某行向量为 [2,4,6]。按总体方差、未加 ε、未施加仿射变换，中心化后各项平方的均值为何值？\nA. 8/3\nB. 14/3\nC. 8\nD. 4", "answer": "A"}
+{"question": "【单选】复用同一共享缓冲的矩阵乘中，末次乘加完成后、加载下一片前的同步主要避免什么？\nA. 主机提前提交内核\nB. 矩阵不再是方阵\nC. 快线程覆盖慢线程尚未读完的数据\nD. 寄存器文件太大", "answer": "C"}
+{"question": "【单选】主机初始化托管数组后第一次由 GPU 遍历明显慢于第二次，哪项是应优先验证的解释？\nA. 第一次读会改变数组元素类型\nB. GPU 只能在第二次访问时识别地址\nC. 第二次必然跳过计算\nD. 首次设备访问可能发生缺页和迁移", "answer": "D"}
+{"question": "【单选】每步的边界数据刚开始从邻居传来，下一时间层中应优先计算哪部分来隐藏通信？\nA. 所有依赖未齐的边缘点\nB. 只依赖已在本地旧层数据的内部区域\nC. 必须读取未到达晕区的最外层\nD. 尚未初始化的接收缓冲", "answer": "B"}
+{"question": "【单选】OpenCL 在大数组的一段上发起一维 NDRange，全局起点 37，组大小 16。目标全局下标为 69，get_local_id(0) 返回什么？\nA. 2\nB. 5\nC. 32\nD. 0", "answer": "D"}
+{"question": "【单选】某收集槽的三源有效位依次为 101，操作符确定为三源且不可提前执行。下一步最需要做什么？\nA. 清空已经就绪的两个源\nB. 等待并补齐第二个源\nC. 把目的寄存器当缺失源\nD. 直接发出计算", "answer": "B"}
+{"question": "【单选】双指令可在互不重叠的活跃通道上交织执行。A 掩码为 10110010，以下哪一个 B 掩码能恰好填满所有空位且不重叠？\nA. 00001101\nB. 10110010\nC. 01001111\nD. 01001101", "answer": "D"}
+{"question": "【单选】两片私有 L1 最初都缓存变量 v。SM0 更新 v，SM1 的私有副本未被刷新或失效。SM1 的后续读直接命中旧副本时可能发生什么？\nA. 该变量从所有级别立即消失\nB. 地址自动变成另一个进程的页\nC. 必然得到两值平均\nD. 读取过期值", "answer": "D"}
+{"question": "【单选】为使 W3 的一次读与 W0 读 R1 恰好争用同一单读口，应让 W3 读哪个寄存器？采用 bank=(R+w) mod 4，w 为 warp 号。\nA. R4\nB. R1\nC. R2\nD. R3", "answer": "C"}
+{"question": "【单选】新卡找不到匹配的原生设备代码，但驱动支持发布包中目标兼容的 PTX。通常走哪条路径？\nA. 将 SASS 当成 C++ 编译\nB. 驱动即时编译 PTX\nC. SM 执行主机目标代码\nD. CPU 解释 CUDA 源文件", "answer": "B"}
+{"question": "【单选】C=A×B，B 形状 K×N，紧密行主序。某线程需读取 B 的第 t 行、第 j 列，零基偏移为？\nA. t*N+j\nB. t*K+j\nC. j*N+t\nD. t+j*K", "answer": "A"}
+{"question": "【单选】8 个内存分区按连续 256 B 片段轮转，片段 0 分给分区 0。十进制字节地址 3650 落在哪个零基分区？\nA. 2\nB. 6\nC. 5\nD. 7", "answer": "B"}
+{"question": "【单选】某芯片有 40 个 SM，每个 SM 标称含 128 个 CUDA core，按此口径完整芯片的 CUDA core 总数是？\nA. 128\nB. 168\nC. 5120\nD. 40", "answer": "C"}
+{"question": "【单选】用 OpenCL 的 clCreateBuffer 创建某输出缓冲。该缓冲只由设备内核写，内核运行后主机读回。仅从内核侧访问权限考虑，合适的创建标记是？\nA. CL_DEVICE_TYPE_GPU\nB. CL_QUEUE_PROFILING_ENABLE\nC. CL_MEM_READ_ONLY\nD. CL_MEM_WRITE_ONLY", "answer": "D"}
+{"question": "【单选】指令 1 到 6 顺序排列，2 为条件跳转，真时去 5，假时顺序执行 3；4 顺序落入 5，6 结束。其余无跳转。按最大基本块划分，共几块？\nA. 6\nB. 4\nC. 2\nD. 3", "answer": "D"}
+{"question": "【单选】只需让主机等待指定非默认流 s 中先前的任务结束，应选？\nA. cudaEventCreate(&e)\nB. cudaStreamSynchronize(s)\nC. cudaStreamCreate(&s)\nD. cudaGetDevice(&d)", "answer": "B"}
+{"question": "【单选】低存储开销的 dropout 反向希望重建前向掩码，应保留哪类最关键的信息？\nA. 改变后的随机种子\nB. 相同种子和一致的元素计数映射\nC. 每行最大值\nD. 矩阵乘的 K 分块深度", "answer": "B"}
+{"question": "【单选】一个临时结果产生后，紧随其后的指令马上读取它，之后该值死亡。最直接减少大寄存器文件往返的方法是什么？\nA. 增加片外页大小\nB. 改用全局原子操作\nC. 结果旁路或近端转发\nD. 重复将结果写入所有 bank", "answer": "C"}
+{"question": "【单选】一次 warp 访存只有部分请求被接受，硬件把尚未获准的子请求留在附近。相对于从前端重新发出整条指令，首要收益是什么？\nA. 保证任意加载只需一拍\nB. 将 DRAM 变成寄存器\nC. 让所有 bank 永久无冲突\nD. 减少重复的发射和地址处理", "answer": "D"}
+{"question": "【单选】设备指针 p 和 q 指向同卡互不重叠的区间，要把 p 的前 96 字节复制到 q，哪条正确？\nA. cudaMemcpy(p,q,96,cudaMemcpyDeviceToDevice)\nB. cudaMemcpy(q,p,24,cudaMemcpyHostToDevice)\nC. cudaMemcpy(q,p,96,cudaMemcpyDeviceToHost)\nD. cudaMemcpy(q,p,96,cudaMemcpyDeviceToDevice)", "answer": "D"}
+{"question": "【单选】左上角做居中 5×5 均值滤波，图像足够大，仅除以有效样本数。除数是多少？\nA. 16\nB. 4\nC. 25\nD. 9", "answer": "D"}
+{"question": "【单选】A 的 K 方向步幅为 2 个元素，K 分块大小为 32。处理下一相邻 K 块时，A 指针网格各位置应增加多少个元素？\nA. 16\nB. 32\nC. 64\nD. 2", "answer": "C"}
+{"question": "【单选】核中有每线程一个大数组，索引无法静态确定。编译报告中 local memory 增多，如何解释？\nA. 所有元素必在寄存器中\nB. 线程私有数组可能落在设备内存\nC. 数组改放在 CPU 栈上\nD. 数组自动由整个块共享", "answer": "B"}
+{"question": "【单选】旧指令尚未取完 R8，新指令可能抢先把结果写回 R8。在无重命名的实现中，这属于哪种风险？\nA. 写后于读的反依赖 WAR\nB. 分支目标错判\nC. 输出依赖 WAW\nD. 真依赖 RAW", "answer": "A"}
+{"question": "【单选】某二进制格式在 [1,2) 的相邻数间距为 0.125，按最近偶数舍入。1.1875 存为多少？\nA. 1.1875\nB. 1.25\nC. 1.125\nD. 1", "answer": "B"}
+{"question": "【单选】在用拆分表和收敛表管理多路径的研究设计中，多个子组将在共同位置汇合。等待哪些成员尚未到达的信息更适合放在哪里？\nA. 收敛表\nB. DRAM 行缓冲\nC. 颜色缓冲\nD. 整数执行单元", "answer": "A"}
+{"question": "【单选】网格大小 x=9、y=6、z=5，x 最快，按 z 方向切片。相同 x、y 的相邻 z 层元素下标差是多少？\nA. 30\nB. 9\nC. 54\nD. 45", "answer": "C"}
+{"question": "【单选】两个 GPU 速度比为 3∶2，共 500 个完全独立等成本任务，忽略启动与通信。为同时完成，较快卡分得多少？\nA. 250\nB. 375\nC. 300\nD. 200", "answer": "C"}
+{"question": "【单选】主机 OpenMP 并行区内有一段初始化逻辑，允许由团队中任一线程执行一次，且默认在末尾等待。选哪个构造？\nA. simd\nB. single\nC. critical\nD. atomic", "answer": "B"}
+{"question": "【单选】调用 clEnqueueReadBuffer 且 blocking_read=CL_FALSE 后，何时可安全读取接收区的新结果？\nA. 只设置完内核参数时\nB. 对应读事件完成后\nC. API 刚返回时必定可读\nD. 刚创建命令队列时", "answer": "B"}
+{"question": "【单选】寄存器号按模 8 映射到单读口 bank。一次指令需 R3、R11、R14，不考虑旁路。空闲时最少几拍可读齐？\nA. 3\nB. 8\nC. 1\nD. 2", "answer": "D"}
+{"question": "【单选】一个内部进程拥有 18 个物理层，在两端各留 2 个相邻层的副本。仅算单个场的本地层数是多少？\nA. 18\nB. 20\nC. 22\nD. 14", "answer": "C"}
+{"question": "【单选】对一个当前缺失且允许覆盖的 32 B 扇区写入全部 32 B，无需保留旧数据。与部分覆盖相比，可省去哪一步？\nA. 所有的下级写入\nB. 地址生成\nC. 为合并未写字节而读取旧扇区\nD. 写入有效性判断", "answer": "C"}
+{"question": "【单选】OpenCL 主机端从源码创建 program 后，需对设备构建可执行程序。使用哪个 API？\nA. clBuildProgram\nB. clReleaseContext\nC. clCreateBuffer\nD. clSetKernelArg", "answer": "A"}
+{"question": "【单选】为 13×17 个 double 分配线性设备缓冲，按每项 8 B，cudaMalloc 的大小参数取多少字节？\nA. 884\nB. 221\nC. 1768\nD. 3536", "answer": "C"}
+{"question": "【单选】计数器初值为 5，三个线程各执行一次 atomicAdd(&c,2)，其他线程不访问。三个返回值组成的集合是什么？\nA. {2,4,6}\nB. {5,7,9}\nC. {5,5,5}\nD. {7,9,11}", "answer": "B"}
+{"question": "【单选】有一段托管内存将在下一阶段由设备 0 密集读取。要求在指定流上主动发起迁移准备，优先选择？\nA. cudaGetLastError\nB. cudaFree\nC. cudaMemPrefetchAsync\nD. cudaStreamDestroy", "answer": "C"}
+{"question": "【单选】普通辅助函数需生成主机和设备两份，且不作核入口。应选哪组 CUDA 修饰符？\nA. __global__\nB. __shared__\nC. __host__ __device__\nD. __constant__", "answer": "C"}
+{"question": "【单选】模型按 32 B 扇区请求。8 个线程从 32 B 对齐地址开始各取一个相邻的 8 B 元素，需要几个扇区？\nA. 8\nB. 4\nC. 2\nD. 1", "answer": "C"}
+{"question": "【单选】某寄存器短期不用但内容仍有效，硬件有工作、保持和断电丢失三态。若不额外保存且希望减少泄漏，适合切换到哪态？\nA. 保持态\nB. 无条件清零态\nC. 断电丢失态\nD. 继续满功率工作", "answer": "A"}
+{"question": "【单选】二进制单精度规格数的指数域无符号值为 124，偏置 127，实际指数是多少？\nA. -3\nB. 124\nC. 3\nD. -4", "answer": "A"}
+{"question": "【单选】一个 CUDA 块含两个完整 warp。按 lane 号递增，把满足条件的线程编号紧凑写入 dst。每束只向全局计数器申请一次空间。\n```cpp\n__global__ void pack(int *dst, unsigned *used) {\n    unsigned tid = threadIdx.x;\n    unsigned lane = tid & 31u;\n    unsigned w = tid >> 5;\n    unsigned limit = (w == 0) ? 16u : 12u;\n    bool take = lane < limit && lane % 3u == 1u;\n    unsigned mask = __ballot_sync(0xffffffffu, take);\n    if (!take) return;\n    unsigned first = __ffs(mask) - 1;\n    unsigned total = __popc(mask);\n    unsigned base = 0;\n    if (lane == first) {\n        base = atomicAdd(used, total);\n    }\n    base = __shfl_sync(mask, base, first);\n    unsigned before = (1u << lane) - 1u;\n    unsigned pos = __popc(mask & before);\n    dst[base + pos] = (int)tid;\n}\n```\n在支持独立线程调度的设备上只执行 pack<<<1,64>>>，used 初值为 0，dst 空间足够。warp 宽 32，无其他访问，也无束间先后保证。所有工作完成后，线程 39 写入的零基下标可能值的完整集合是？\nA. 仅 {7}\nB. {2,6}\nC. {2,7}\nD. {3,8}", "answer": "C"}
+{"question": "【单选】一个 32 线程逻辑束按 8 线程连续分片，硬件每拍执行非空一片，允许跳过全空片。活跃 lane 为 0、2、7、15、31，需几拍？\nA. 2\nB. 3\nC. 4\nD. 5", "answer": "B"}
+{"question": "【单选】一批数据上传 5 ms，计算 4 ms，下载 6 ms，三种引擎独立且缓冲充足。稳态最快每隔多久完成一批？\nA. 5 ms\nB. 9 ms\nC. 15 ms\nD. 6 ms", "answer": "D"}
+{"question": "【单选】同一 DRAM bank 已打开行 12，下一个请求访问行 17。相对于访问行 12 的另一列，通常多出哪些关键步骤？\nA. 只交换设备指针\nB. 仅增加一个浮点加法\nC. 仅对请求重新编号\nD. 关闭旧行并激活新行", "answer": "D"}
+{"question": "【单选】卷积核的每个线程块生成连续 12 列、10 行输出，块编号零基，输出图从列 0 行 0 开始平铺。要追查输出 (列40,行27) 的写入者，在哪个块及块内位置设断点？\nA. 块 (3,2)，块内 (4,7)\nB. 块 (3,2)，块内 (7,4)\nC. 块 (4,2)，块内 (3,7)\nD. 块 (2,3)，块内 (4,7)", "answer": "A"}
+{"question": "【单选】用 Thrust 计算 Σxᵢ²，想避免生成完整平方数组，哪个算法最直接？\nA. transform_reduce\nB. sort_by_key\nC. copy_if\nD. exclusive_scan", "answer": "A"}
+{"question": "【单选】4 个独立 DRAM bank 完成一次请求各需 40 ns。忽略总线与仲裁，每 bank 任一时刻只做一次。8 个请求均匀分布，理想最短历时是？\nA. 40 ns\nB. 320 ns\nC. 160 ns\nD. 80 ns", "answer": "D"}
+{"question": "【单选】要把 CUDA 块中供线程协作的共享数组迁往 OpenCL，最匹配的 OpenCL 地址空间是哪种？\nA. 主机堆\nB. __private\nC. __local\nD. __constant", "answer": "C"}
+{"question": "【单选】半径 4 的一维居中模板，每块计算 37 个连续内部输出，步长 1，需要多少个不同输入？\nA. 45\nB. 46\nC. 41\nD. 333", "answer": "A"}
+{"question": "【单选】一维实输入长度 18，单精度，按 cuFFT 常规 R2C 原地带填充布局。每行至少预留几个 float 槽？\nA. 18\nB. 19\nC. 20\nD. 36", "answer": "C"}
+{"question": "【单选】紧密 RGB 交错字节图宽 11，零基第 3 行第 5 列的 G 在首字节之后多少字节？\nA. 38\nB. 115\nC. 116\nD. 114", "answer": "B"}
+{"question": "【单选】实对称正定稠密矩阵，想直接利用其正定结构进行三角分解，优先选哪个核心例程？\nA. gesvd\nB. getrf\nC. geqrf\nD. potrf", "answer": "D"}
+{"question": "【单选】网格共 96 个线程，线程 41 从自身索引出发，每次增加总线程数，循环条件 i<315。共处理几项？\nA. 3\nB. 2\nC. 4\nD. 5", "answer": "A"}
+{"question": "【单选】CUDA 核把一个矩形搬进共享内存，然后各线程按两种不同规律读取。假设下列共享加载确实各编译成一条独立的 32 位标量读指令。\n```cpp\n__global__ void gather2(const unsigned *src, unsigned *dst) {\n    __shared__ unsigned s[32][34];\n    int t = threadIdx.x;\n    int u = threadIdx.y;\n    int rowBase = blockIdx.x * 32;\n    for (int r = u; r < 32; r += blockDim.y) {\n        int offset = (rowBase + r) * 32 + t;\n        s[r][t] = src[offset];\n    }\n    __syncthreads();\n    int phase = u + 1;\n    int strideA = 6;\n    int strideB = strideA + 1;\n    int a = (t * strideA + phase) & 31;\n    int b = (t * strideB + phase) & 31;\n    unsigned left = s[t][a];\n    unsigned right = s[t][b];\n    int p = blockIdx.x * 256 + 32*u + t;\n    dst[p] = left ^ right;\n}\n```\n块形状 (32,8)，x 最快，warp 宽 32。32 个单读口 bank 按字序号模 32 编号，所有数组足够。仅看 u=2 的完整一束，排除装入和写回。left、right 两条读指令各自至少需要几轮 bank 服务？\nA. 8 轮、1 轮\nB. 2 轮、2 轮\nC. 6 轮、7 轮\nD. 1 轮、8 轮", "answer": "A"}
+{"question": "【单选】一个完整 32 线程束的某 32 位寄存器在所有 lane 值相同。忽略元数据，只保留一份值时省下多少字节？\nA. 31\nB. 96\nC. 124\nD. 128", "answer": "C"}
+{"question": "【单选】每个线程计算不同输出点，内循环按相同次序取同一个很小的只读滤波器。最适合利用哪类访问特征？\nA. 每线程私有大数组溢出\nB. 不同设备间页迁移\nC. 束内同地址常量广播\nD. 块间原子累加", "answer": "C"}
+{"question": "【单选】一个内部输出块含 8×8 个点，用 3×3 滤波器直接计算，不省略零系数。共执行多少次系数与输入的乘法？\nA. 192\nB. 576\nC. 100\nD. 512", "answer": "B"}
+{"question": "【单选】五点一维滑窗为 6 个连续输出服务。对完整窗口集合，位于最左端的那项输入被用于几个输出？\nA. 6\nB. 2\nC. 5\nD. 1", "answer": "D"}
+{"question": "【单选】IEEE 二进制浮点中，符号位为 1，指数域全 1，尾数字段非零，类别是什么？\nA. 负的最大有限数\nB. NaN\nC. 负零\nD. 负无穷", "answer": "B"}
+{"question": "【单选】32 个 lane 从 32 B 对齐首址开始，lane t 仅加载第 3t 个 float。每项 4 B，按 32 B 扇区传输，有效数据字节数占实际按扇区传输总字节数的比例为？\nA. 1/2\nB. 1/3\nC. 2/3\nD. 1/4", "answer": "B"}
+{"question": "【单选】上传与下载共用一个复制引擎，计算另有资源。每批上传 3 ms、下载 4 ms、计算 6 ms，稳态每批耗时的资源下界为？\nA. 6 ms\nB. 7 ms\nC. 4 ms\nD. 13 ms", "answer": "B"}
+{"question": "【单选】线程 i 持有 x=7+3i、y=11−2i。无溢出时 x+y 的基值和步长为？\nA. 18 与 1\nB. 4 与 1\nC. 77 与 −6\nD. 18 与 5", "answer": "A"}
+{"question": "【单选】块形状 (5,7,2)，x 最快、z 最慢，线程 (3,2,1) 属于哪个零基 warp 与 lane？每束 32。\nA. warp 1，lane 13\nB. warp 2，lane 6\nC. warp 1，lane 16\nD. warp 0，lane 13", "answer": "C"}
+{"question": "【单选】传统掩码模型中 32 线程恰有 1 个进入 20 条指令的长路径，其他进入 3 条指令的短路径。忽略开销，不可并行发射两路，需发射几条路径指令？\nA. 23\nB. 113\nC. 640\nD. 20", "answer": "A"}
+{"question": "【单选】某共享存储支持同字广播，16 个活跃 lane 均读同一个 32 位字。只算 bank 仲裁，要几轮？\nA. 1\nB. 8\nC. 2\nD. 16", "answer": "A"}
+{"question": "【单选】主机代码对带填充的列主序矩阵取子矩阵，再调用 cuBLAS。函数参数 dA、dx、dy 均为已分配的设备指针。\n```cpp\nfloat probe(cublasHandle_t h, float *dA, float *dx, float *dy) {\n    const int ld = 6;\n    float A[24], x[6] = {9, 2, 9, -1, 9, 3};\n    float y[5] = {1, 7, 2, 8, 3};\n    for (int j=0; j<4; ++j) {\n        for (int i=0; i<ld; ++i) {\n            A[i+j*ld] = (i<5) ? 10*j+i : -99;\n        }\n    }\n    float alpha = 1, beta = 2;\n    cudaMemcpy(dA,A,sizeof(A),cudaMemcpyHostToDevice);\n    cudaMemcpy(dx,x,sizeof(x),cudaMemcpyHostToDevice);\n    cudaMemcpy(dy,y,sizeof(y),cudaMemcpyHostToDevice);\n    const float *tile = dA+ld+1;\n    cublasSgemv(h,CUBLAS_OP_N,3,2,&alpha,\n                tile,ld,dx+1,2,&beta,dy,2);\n    cudaMemcpy(y,dy,sizeof(y),cudaMemcpyDeviceToHost);\n    return y[2];\n}\n```\n句柄使用默认流和主机标量模式，调用均成功，缓冲足够且无重叠。注意矩阵的物理列跨度、起点和向量增量。函数返回多少？\nA. 2\nB. 6\nC. 4\nD. 14", "answer": "B"}
+{"question": "【单选】矩阵转置希望全局读与全局写均让相邻线程访问相邻地址，经典实现优先借助什么？\nA. 把所有地址都放在常量内存\nB. 全局原子递增\nC. 强制每束只保留一个线程\nD. 共享内存中暂存并交换行列映射", "answer": "D"}
+{"question": "【单选】要通过一条单精度实数 BLAS 操作完成向量 y←αx+y，应选哪个运算？\nA. SGEMM\nB. SNRM2\nC. SAXPY\nD. SDOT", "answer": "C"}
+{"question": "【单选】一条 128 B 缓存行细分为 4 个 32 B 扇区。某次访问字节偏移 4、31、65、96，各读 1 B。共需几个扇区？\nA. 2\nB. 4\nC. 3\nD. 1", "answer": "C"}
+{"question": "【单选】采样点的线性插值权重为 0.2、0.3、0.5。对应顶点灰度为 0、100、200，不做透视修正，插值结果是多少？\nA. 70\nB. 160\nC. 130\nD. 100", "answer": "C"}
+{"question": "【单选】把普通可分页主机区改为页锁定区，H2D 提交的额外主机拷贝下降。最直接原因是什么？\nA. 核函数变成了主机函数\nB. 可以减少向页锁定暂存区的复制\nC. PCIe 通道数变多\nD. 数据被自动压缩", "answer": "B"}
+{"question": "【单选】设备 1 的核需直接读设备 0 的显存，硬件支持。按照单方向启用访问的机制，该怎样设置？\nA. 选设备 0，启用访问设备 1\nB. 只增加设备 1 的块大小\nC. 只切换当前设备到 0\nD. 选设备 1，启用访问设备 0", "answer": "D"}
+{"question": "【单选】使用 cuBLAS 句柄 h 将后续操作排入 CUDA 流 s，哪一调用匹配？\nA. cudaSetDevice(s)\nB. cublasDestroy(s)\nC. cudaStreamSynchronize(h)\nD. cublasSetStream(h,s)", "answer": "D"}
+{"question": "【单选】紧密行主序矩阵无行末填充，每行 256 个 float，每个 4 B。连续 lane 固定列号、行号依次增加 1，两个相邻 lane 的地址差是多少？\nA. 256 B\nB. 1024 B\nC. 4 B\nD. 64 B", "answer": "B"}
+{"question": "【单选】某只读输入数组只需在进入 OpenACC 数据区时从主机复制到设备，离开时无需回写。最贴切的子句是？\nA. reduction\nB. copyout\nC. create\nD. copyin", "answer": "D"}
+{"question": "【单选】SM 最多驻留 48 个 warp。资源允许最多同时驻留 5 块，每块 160 个线程，每束 32 个线程。理论占用率最接近多少？\nA. 100%\nB. 62.5%\nC. 52.1%\nD. 33.3%", "answer": "C"}
+{"question": "【单选】共享存储按 bank 每轮接受一个不同字的请求。4 个 bank 分别收到 1、3、2、0 个不同字请求，无广播。首轮完成后剩多少请求？\nA. 4\nB. 2\nC. 0\nD. 3", "answer": "D"}
+{"question": "【单选】流 A 末尾记录事件 e。流 B 要等这个位置完成才能读取结果，且主机应继续提交工作，首选哪个 API？\nA. cudaGetDevice\nB. cudaFreeHost\nC. cudaDeviceSynchronize\nD. cudaStreamWaitEvent", "answer": "D"}
+{"question": "【单选】某访问标签未命中，所有未决缺失项已满，也没有匹配项可合并。没有备用队列。该访问应如何处理？\nA. 清空主机程序计数器\nB. 等待或重试，直至能记录缺失\nC. 按命中处理并立即返回\nD. 修改线程的逻辑地址", "answer": "B"}
+{"question": "【单选】单发射流水线每拍切换一个常驻 warp。每束仅一条指令在途，发射后第 7 拍起可再次发射，无其他停顿。最少几束可持续每拍发一条？\nA. 8\nB. 14\nC. 6\nD. 7", "answer": "D"}
+{"question": "【单选】忽略分配粒度，SM 有 65536 个 32 位寄存器，要同时容纳 5 个 256 线程块，单线程最多用几个寄存器？\nA. 52\nB. 51\nC. 256\nD. 64", "answer": "B"}
+{"question": "【单选】一个缓存行已经发起缺失读但数据未返回，另一请求读相同行同一扇区。允许合并且有空位。一般如何处理第二个请求？\nA. 无条件丢弃请求\nB. 立即返回任意旧数据\nC. 把等待者附到已有未决项\nD. 必须再发一份相同下级读", "answer": "C"}
+{"question": "【单选】把非零二进制数 0.001101 写成 1.xxx×2^e，e 是多少？\nA. -3\nB. -2\nC. -4\nD. 3", "answer": "A"}
+{"question": "【单选】研究未上市 GPU 的新仲裁器，需观察每拍资源占用与停顿。最合适的实验工具是？\nA. 支持修改时序模型的周期模拟器\nB. 只做词法检查的编辑器\nC. 仅验证算术值的功能模拟器\nD. 仅能导出纹理的工具", "answer": "A"}
+{"question": "【单选】某束的 R5 有未完成的写入。下一指令 R7=R5+R1 被阻塞，直接涉及何种依赖？\nA. WAR\nB. 仅控制依赖\nC. WAW\nD. RAW", "answer": "D"}
+{"question": "【单选】每次把 GPU 数翻倍，也把问题规模翻倍，使单卡工作量大致不变，属于哪种实验？\nA. 固定全局规模测试\nB. 单卡峰值测试\nC. 强扩展\nD. 弱扩展", "answer": "D"}
+{"question": "【单选】Triton 核将一组二维样本转置、加上逐列偏置，再写到带行填充的输出中。所有 stride 均以元素为单位。\n```python\n@triton.jit\ndef transpose_bias(X, B, Y, M, N, sx, sy,\n                   RM: tl.constexpr, CN: tl.constexpr):\n    pr = tl.program_id(0)\n    pc = tl.program_id(1)\n    i = pr * RM + tl.arange(0, RM)\n    j = pc * CN + tl.arange(0, CN)\n    row = i[:, None]\n    col = j[None, :]\n    ok = (row < M) & (col < N)\n    xp = X + row * sx + col\n    v = tl.load(xp, mask=ok, other=0.0)\n    b = tl.load(B + j, mask=j < N, other=0.0)\n    val = v + b[None, :]\n    trans = tl.trans(val)\n    yp = Y + j[:, None] * sy + i[None, :]\n    out_ok = (j[:, None] < N) & (i[None, :] < M)\n    tl.store(yp, trans, mask=out_ok)\n```\n令 M=35、N=22、sx=32、sy=48、RM=16、CN=8，网格 (3,3)。X、B、Y 为独立的 float32 数组。实例 (2,2) 一共写多少个元素，其中最大零基输出偏移是多少？\nA. 18 个，706\nB. 128 个，1151\nC. 21 个，1042\nD. 18 个，1042", "answer": "D"}
+{"question": "【单选】关闭提前深度测试。某片元着色结果为红色，帧缓冲仍保留原色，哪种后续操作可直接解释？\nA. 顶点已完成投影\nB. 采用最近邻纹理过滤\nC. 图元已装配\nD. 片元未通过深度测试", "answer": "D"}
+{"question": "【单选】32 个 warp，每束 192 个逻辑寄存器。简化记分板每个寄存器 1 个待写位，不含其他字段。总容量多少字节？\nA. 24\nB. 768\nC. 192\nD. 6144", "answer": "B"}
+{"question": "【单选】屏障成员为 {0,1,4,6}，已到达 {0,4,6}，无退出或成员变更。仍需等待哪个线程？\nA. 1\nB. 3\nC. 5\nD. 2", "answer": "A"}
+{"question": "【单选】FP32 为 24 位有效精度。在 2²⁵ 处，比它大的最小可表示数与它相差多少？\nA. 4\nB. 2\nC. 1\nD. 8", "answer": "A"}
+{"question": "【单选】不同进程使用相同虚拟地址访问不同物理页。若缓存直接用虚拟地址匹配，怎样避免切换进程后误命中？\nA. 将所有读改为广播\nB. 只增大缓存行\nC. 引入地址空间标识，或切换时执行适当失效\nD. 禁止所有加法指令", "answer": "C"}
+{"question": "【单选】某简化二进制格式采用渐进下溢，最小规格正数是 2⁻⁴，小数字段有 3 位。最小正次正规数是？\nA. 2⁻⁷\nB. 2⁻⁸\nC. 2⁻³\nD. 2⁻⁵", "answer": "A"}
+{"question": "【单选】向量核按 base=tl.program_id(0)*256 分工。长度 1000，启动最少实例，offsets=base+tl.arange(0,256)，mask=offsets<1000。最后一个程序实例中掩码为真的元素有多少个？\nA. 24\nB. 232\nC. 256\nD. 3", "answer": "B"}
+{"question": "【单选】一个核启动后才发生非法设备地址访问。为缩小定位范围，最直接的调试方案是？\nA. 启动后立刻同步并检查返回值\nB. 加大主机输出缓冲\nC. 只记录核启动配置\nD. 只检查 cudaMalloc 的返回值", "answer": "A"}
+{"question": "【单选】普通三角形管线中，按模型矩阵旋转每个输入顶点，在哪个着色阶段执行最直接？\nA. 纹理过滤\nB. 深度比较\nC. 颜色混合\nD. 顶点着色", "answer": "D"}
+{"question": "【单选】k<<<10,128,1536>>>() 中 1536 描述哪一项？\nA. 流编号\nB. 每线程寄存器数\nC. 全网格线程数\nD. 每块动态共享内存字节数", "answer": "D"}
+{"question": "【单选】研究型 DWF 机制要从多个原始 warp 挑选线程组成新的执行组。首先应按什么条件寻找候选？\nA. 所属线程块的序号相邻\nB. 具有相同原始 lane 号\nC. 写同一个物理寄存器\nD. 当前可执行同一指令", "answer": "D"}
+{"question": "【单选】不考虑溢出，lane i 从 0 到 31。以下哪种运算会产生不能由单个基值加固定步长表示的序列？\nA. (i+3)−(2i+1)\nB. i 左移一位\nC. (i+1)×(i+2)\nD. 7×(i+2)", "answer": "C"}
+{"question": "【单选】矩阵乘中某线程对应的输出列越界，但其输出行有效，它仍可能需要为哪些线程装载 A 的数据？\nA. 仅下一网格的线程\nB. 仅主机线程\nC. 同一输出行的有效列线程\nD. 没有任何线程可能使用", "answer": "C"}
+{"question": "【单选】在线 Softmax 已累计旧分母 d，旧最大值 m；合入新块后最大值为 m+2。仅旧分母项应乘哪个因子？\nA. 2\nB. exp(−2)\nC. exp(2)\nD. 1", "answer": "B"}
+{"question": "【单选】三个宽度 32 的静态束，同一路径上分别只有 7、13、9 个活跃线程。只看这一路并允许跨束任意重组，一条路径指令最少需发射几次？\nA. 1\nB. 2\nC. 3\nD. 4", "answer": "A"}
+{"question": "【单选】接收指定 source=2、tag=7、通信域 C，无通配。以下哪条发给本进程的标准消息能与之匹配？\nA. 进程 2，标签 7，域 C\nB. 进程 2，标签 7，另一独立通信域\nC. 进程 2，标签 8，域 C\nD. 进程 1，标签 7，域 C", "answer": "A"}
+{"question": "【单选】信号前两项为 6、2，三点窗口按左中右权重 (1,2,3) 作不翻转加权和。左端越界补 0，第一项输出是多少？\nA. 18\nB. 24\nC. 8\nD. 14", "answer": "A"}
+{"question": "【单选】某方案在分支处集中同一线程块内的活跃线程，在汇合后恢复原静态成员。最接近哪种技术？\nA. 线程块压缩 TBC\nB. 非阻塞缓存\nC. 寄存器溢出\nD. 常量缓存广播", "answer": "A"}
+{"question": "【单选】锁初值 0。线程甲和乙按先后顺序执行 atomicCAS(&lock,0,1)，中间没人释放。两者各自返回什么？\nA. 均 1\nB. 均 0\nC. 甲 0，乙 1\nD. 甲 1，乙 0", "answer": "C"}
+{"question": "【单选】共享一段 GM 输出时，每个逻辑块只写本块 128 个 float 中的后 64 项。b 为零基块号，p 已是指向整段首址的 __gm__ float*。Ascend C 绑定输出视图时，首地址表达式应为？\nA. p+128*b+256\nB. p+128*b+64\nC. p+128*(b+1)\nD. p+64*b+64", "answer": "B"}
+{"question": "【单选】Ascend C 类的成员函数如下。X、Y 是已绑定的 GlobalTensor<float>，不重叠且各有 384 项。两条队列均配置两个物理缓冲块，每块恰好 64 项，使用队列自动同步。\n```cpp\n__aicore__ inline void Run() {\n    const uint32_t N = 384;\n    const uint32_t T = 64;\n    const uint32_t rounds = N/T;\n    for (uint32_t j = 0; j < rounds; ++j) {\n        uint32_t p = j * T;\n        auto in = qx.AllocTensor<float>();\n        DataCopy(in, X[p], T);\n        qx.EnQue(in);\n        auto a = qx.DeQue<float>();\n        auto v = qy.AllocTensor<float>();\n        Muls(v, a, 0.5f, T);\n        qy.EnQue(v);\n        qx.FreeTensor(a);\n        auto out = qy.DeQue<float>();\n        DataCopy(Y[p], out, T);\n        if (j == 5) qy.FreeTensor(out);\n    }\n}\n```\n已使用 AscendC 命名空间，地址和长度均满足搬运要求。运行时可能在第三轮申请输出块时停住。要保留现有缓冲容量、流水次序和全部六片的结果，仅改写最后一条 if 语句，应换成哪一行？\nA. if (j % 2 == 1) qy.FreeTensor(out);\nB. qy.EnQue(out);\nC. qx.FreeTensor(out);\nD. qy.FreeTensor(out);", "answer": "D"}
+{"question": "【单选】aclnnAdd 的 self、other 在某位置分别是 9 和 4，alpha=-2。无溢出且数据类型兼容，out 该位置是什么值？\nA. 5\nB. 1\nC. 26\nD. -14", "answer": "B"}
+{"question": "【单选】采用TQue 写法，向量计算产生的结果将等待搬到 GM，结果队列应选哪个位置枚举？\nA. TPosition::VECIN\nB. ACL_MEMCPY_HOST_TO_DEVICE\nC. TPosition::VECOUT\nD. PIPE_V", "answer": "C"}
+{"question": "【单选】局部张量 p 表示预测值，t 表示目标值，要求 r=目标值−预测值，处理 n 项。哪行 Ascend C 代码正确？\nA. Sub(r,t,p,n);\nB. Sub(t,p,r,n);\nC. Sub(r,p,t,n);\nD. Add(r,t,p,n);", "answer": "A"}
+{"question": "【单选】局部 float 张量 a 和 b 长度为 n，要把对应位置的乘积写入 c。下列哪条 Ascend C 指令符合？\nA. Add(c,a,b,n);\nB. Mul(a,c,b,n);\nC. Muls(c,a,2.0f,n);\nD. Mul(c,a,b,n);", "answer": "D"}
+{"question": "【单选】Ascend C 用单槽输入缓冲时，若下一片 MTE2 在旧片 V 读完前就覆盖该槽，缺了哪一方向的依赖？\nA. MTE3→V\nB. V→MTE3\nC. V→MTE2\nD. MTE2→V", "answer": "C"}
+{"question": "【单选】局部向量 denominator 已存 1+exp(−x)，ones 已全填为 1。均已就绪。计算 sigmoid 时用哪条语句得到输出 y？\nA. Div(y,denominator,ones,n);\nB. Div(ones,y,denominator,n);\nC. Mul(y,ones,denominator,n);\nD. Div(y,ones,denominator,n);", "answer": "D"}
+{"question": "【单选】Ascend C 直接调用 reduce<<<6,0,transferDone>>>(x,z);。其中 transferDone 应代表什么？\nA. 提交任务使用的流\nB. 每片元素数\nC. 核内循环次数\nD. 设备编号", "answer": "A"}
+{"question": "【单选】一条输入队列已按 pipe.InitBuffer(q,2,320) 初始化。每个 float 4 B，若改为处理等元素数的 half（2 B），保留双缓冲且无额外填充，改成哪行？\nA. pipe.InitBuffer(q,2,160);\nB. pipe.InitBuffer(q,2,640);\nC. pipe.InitBuffer(q,1,320);\nD. pipe.InitBuffer(q,2,80);", "answer": "A"}
+{"question": "【不定项】按从唯一入口可达节点上的普通支配定义，哪些说法成立？\nA. 若 A 支配 B 且 B 支配 C，则 A 支配 C\nB. 每个节点必然支配它的所有直接后继\nC. 入口支配所有可达节点\nD. 每个节点支配自身", "answer": "ACD"}
+{"question": "【不定项】采用独立线程调度时，对同一束内经共享数组交换结果的线程，哪些做法可以单独作为明确的束内同步措施？\nA. 只将共享对象声明为 volatile\nB. 只要求 lane 编号连续\nC. 假定同一 warp 每时每刻必锁步\nD. 参与线程一致地执行覆盖它们的 __syncwarp(mask)", "answer": "D"}
+{"question": "【不定项】短 if 分支改成带谓词的算术指令时，哪些结论始终可以安全采用？\nA. 内存流量必然精确减半\nB. 需保证谓词为假时不产生原本不应发生的可见写入\nC. 所有线程必然执行相同数目的有效算术运算\nD. 此后分支体再长也一定更快", "answer": "B"}
+{"question": "【不定项】调用 cuSOLVER 分解失败，除输入内容外，哪些项目值得检查？\nA. 工作区大小和单位\nB. 返回状态及例程的 info 信息\nC. 维度和主维跨度\nD. 矩阵布局是否符合接口约定", "answer": "ABCD"}
+{"question": "【不定项】使用 CUDA WMMA 接口，哪些原则合理？\nA. 假定一个 lane 持有完整输入矩阵\nB. 用矩阵片段表示束内协作的数据\nC. 让同束仅偶数 lane 调用需全束参与的矩阵操作\nD. 用 store_matrix_sync 按给定布局存结果", "answer": "BD"}
+{"question": "【不定项】将邻域数据载入共享内存以便多输出复用，哪些因素应计入收益评估？\nA. 共享内存占用对驻留数的影响\nB. 把共享容量视作无限而忽略分块大小\nC. 块间重复装载的晕区\nD. 块内同步成本", "answer": "ACD"}
+{"question": "【不定项】关于不同 DRAM 请求的时序关系，哪些判断成立？\nA. 不同 bank 的部分操作可并行\nB. 共享数据总线仍可能限制吞吐\nC. 持续偏向行命中可能使较老的行冲突请求等待\nD. 同一开放行内的多个列访问可能连续服务", "answer": "ABCD"}
+{"question": "【不定项】按行共享标签、每扇区独立有效的缓存中，哪些说法成立？\nA. 同一行的各个扇区必有不同的行标签\nB. 一个扇区有效不能推出全行有效\nC. 行标签匹配时目标扇区仍可能无效\nD. 同一行可部分填充", "answer": "BCD"}
+{"question": "【不定项】每线程独立将一个像素转成灰度，输入输出分离。哪些性质可以同时成立？\nA. 有效输出仅一个线程写\nB. 无跨像素计算依赖\nC. 输入只读\nD. 可在访问前排除越界线程", "answer": "ABCD"}
+{"question": "【不定项】把一个多读口文件改为多个单读口 bank，哪些后果值得考虑？\nA. 需要请求仲裁与返回路由\nB. 同拍不同 bank 可以并读\nC. 同 bank 多源可能需要分拍\nD. 寄存器布局会影响冲突", "answer": "ABCD"}
+{"question": "【不定项】实验把两种求值次序的差放大后存回。所有中间变量均为 IEEE binary32，显式 rn 指令严格按最近偶数舍入，不允许把分步指令收缩成一条指令。\n```cpp\n__device__ float split(float x, float y) {\n    float p = __fmul_rn(x, y);\n    return __fadd_rn(p, -1.0f);\n}\n__device__ float scaled(float x) {\n    const float factor = 67108864.0f;\n    return __fmul_rn(x, factor);\n}\n__global__ void inspect(float *diff, int *same) {\n    unsigned i = threadIdx.x;\n    if (i >= 2) return;\n    float r = i ? 0x1p-12f : 0x1p-13f;\n    float x = __fadd_rn(1.0f, r);\n    float y = __fadd_rn(1.0f, -r);\n    float u = split(x, y);\n    float v = __fmaf_rn(x, y, -1.0f);\n    same[i] = (u == v);\n    float delta = __fadd_rn(v, -u);\n    diff[i] = scaled(delta);\n}\n```\n仅启动 inspect<<<1,32>>> 一次。十六进制浮点常量 0x1p-kf 表示 2⁻ᵏ，放大系数为 2²⁶。两个输出数组均有效且分离。下列哪些判断正确？\nA. i=0 时 y 在形成乘积前已经舍入成 1\nB. 两个位置的 diff 都小于 0\nC. diff[0] 为 −1，same[0] 为 0\nD. i=1 时分步与融合结果同为 −2⁻²⁴", "answer": "CD"}
+{"question": "【不定项】传统单路径栈式执行中，同束线程竞争自旋锁，哪些现象可能共同造成卡死？\nA. 一部分线程已获锁但尚未执行释放\nB. 失败者持续轮询而持锁路径被挂起\nC. 持锁者已正常解锁且所有竞争者已退出\nD. 锁操作被实现为原子操作，所以绝无死锁", "answer": "AB"}
+{"question": "【不定项】讨论标准缓存写策略，哪些表述正确？\nA. 写直达会把写入继续送往较低层\nB. 写分配等于只在读命中时更新\nC. 写不分配规定所有读请求也绕过缓存\nD. 写回策略可暂存脏数据并在替换时处理", "answer": "AD"}
+{"question": "【不定项】追踪一笔允许乱序返回的加载缺失时，哪些信息可能有用？\nA. 映射回未决项的返回标记\nB. 对应的线程掩码\nC. 缺失块地址\nD. 等待返回的目标寄存器或请求标识", "answer": "ABCD"}
+{"question": "【不定项】以下哪些 API 可直接把给定 cudaError_t 转成人可读的错误说明字符串？\nA. cudaPeekAtLastError\nB. cudaGetLastError\nC. cudaGetErrorString\nD. cudaDeviceSynchronize", "answer": "C"}
+{"question": "【不定项】按常见的 GPU 内存分区组织，哪些部件可位于分区侧？\nA. 每个 CUDA 线程的私有程序计数器阵列\nB. 光栅操作单元\nC. 片外存储调度器\nD. L2 的一个分片", "answer": "BCD"}
+{"question": "【不定项】对标准 IEEE binary16 与 binary32 的比较，哪些结论成立？\nA. binary16 的指数域为 5 位\nB. 二者的规格数均含隐含的首位 1\nC. binary32 的小数字段为 23 位\nD. binary16 可以无损存下所有 binary32 数", "answer": "ABC"}
+{"question": "【不定项】对有限浮点数组做并行求和，哪些描述正确？\nA. 只要每项都为正就无需舍入\nB. 改变加法括号可能改变结果\nC. 任何平衡树都给出精确实数和\nD. 仅增大线程数就能消除全部误差", "answer": "B"}
+{"question": "【不定项】将取指和执行分开调度且增加每束指令缓冲，哪些判断合理？\nA. 不再有任何指令缓存缺失\nB. 缓冲可吸收短时取指延迟\nC. 仍需检查发射所需依赖\nD. 有机会在前一指令完成前获取后续指令", "answer": "BCD"}
+{"question": "【不定项】MPI_COMM_WORLD 含 6 个进程。哪些值可以是其中合法的 rank？\nA. 0\nB. −1\nC. 5\nD. 6", "answer": "AC"}
+{"question": "【不定项】对于通过 cudaMallocHost 得到的主机缓冲，哪些操作合理？\nA. 使用完且传输完成后调用 cudaFreeHost\nB. 锁定全部系统内存以确保性能\nC. 在异步传输尚使用该区时释放并复用\nD. 直接用 cudaFree 释放", "answer": "A"}
+{"question": "【不定项】主机用一个生产流和一个回传流处理四个独立片段。expand 把输入翻倍，每段 n 个 float。a、b 是互不相同的非阻塞 CUDA 流，ready 数组含四个预先创建的事件。\n```cpp\nvoid run(float *h, float *out, float *dx, float *dy,\n         int n, cudaStream_t a, cudaStream_t b,\n         cudaEvent_t *ready) {\n    size_t bytes = n*sizeof(float);\n    const int threads = 128;\n    int blocks = (n+threads-1)/threads;\n    for (int k=0; k<4; ++k) {\n        int p = k*n;\n        cudaMemcpyAsync(dx+p,h+p,bytes,\n                        cudaMemcpyHostToDevice,a);\n        expand<<<blocks,threads,0,a>>>(dx+p,dy+p,n);\n        cudaEventRecord(ready[k],a);\n        cudaStreamWaitEvent(b,ready[k],0);\n        cudaMemcpyAsync(out+p,dy+p,bytes,\n                        cudaMemcpyDeviceToHost,b);\n    }\n    cudaStreamSynchronize(a);\n}\n```\nn 为正，索引不溢出。h、out 为页锁定内存，四个数组互不重叠，容量均为 4n，调用成功。除代码所示依赖外没有额外同步，数组在设备使用结束前不回收。下列哪些陈述成立？\nA. run 返回即可保证主机读到全部四段新结果\nB. 各段的回传都要等对应的 expand 完成\nC. 在末尾再等待 b 完成，主机就可以安全读取整个 out\nD. 第 1 段上传到 dx+n 必须先等第 0 段从 dy 回传完", "answer": "BC"}
+{"question": "【不定项】Triton 向量尾块中哪些做法合理？\nA. 通过 offsets<n 构造布尔掩码\nB. 加载时为无效位置指定对后续计算合适的 other\nC. 只给加载加掩码就能阻止未掩码存储越界\nD. 存储时用掩码抑制越界写", "answer": "ABD"}
+{"question": "【不定项】16 个线程分别读地址 0、4、…、60 的 4 字节数据，采用 32 B 对齐扇区模型。哪些说法成立？\nA. 访问恰好两个扇区\nB. 原始地址下，取回的两个扇区中共 64 B 均被使用\nC. 若所有起始地址加 4 B，会触及三个扇区\nD. 只要全局地址连续，请求数永远不受对齐影响", "answer": "ABC"}
+{"question": "【不定项】将 CUDA 概念迁移至 OpenCL 工作分解时，哪些近似对应合理？\nA. thread 对应 work-item\nB. block 对应 work-group\nC. warp 等价于整个 context\nD. grid 对应 NDRange", "answer": "ABD"}
+{"question": "【不定项】下面哪些名称属于OpenACC 的并行执行层级？\nA. vector\nB. gang\nC. warpIdx\nD. worker", "answer": "ABD"}
+{"question": "【不定项】仅给定输入和系数，不指定图像外取值时，以下哪些边界策略可能改变边缘输出？\nA. 越界时镜像取值\nB. 越界时按周期回绕\nC. 越界时取零\nD. 越界时重复最近边界像素", "answer": "ABCD"}
+{"question": "【不定项】h 和 d 分别是主机和设备的 short 指针，short 占 2 B。把 h[9] 起 12 项送至 d[3]，哪些参数判断正确？\nA. 长度为 24\nB. 方向为 cudaMemcpyHostToDevice\nC. 源地址为 h+9\nD. 目的地址为 d+3", "answer": "ABCD"}
+{"question": "【不定项】一个 warp 读矩阵的 32 个相邻列、固定同一行。哪些布局或映射保证相邻 lane 的连续元素地址相差一个元素？假设行数大于 1。\nA. 行主序但将相邻列按偶数在前奇数在后分给 lane\nB. 紧密行主序，lane 号对应列号递增\nC. 紧密列主序，lane 号对应列号递增\nD. 列主序且列间另有正填充", "answer": "B"}
+{"question": "【不定项】普通 CUDA 网格有 200 个独立块，换到 SM 较少且仍能运行此核的设备，哪些说法成立？\nA. 可分更多波次运行\nB. 可保留原逻辑块编号方案\nC. 块数必须等于 SM 数\nD. 必须与原设备逐块匹配物理 SM 号", "answer": "AB"}
+{"question": "【不定项】检查三角形离线渲染器时，哪些配对成立？\nA. 颜色混合可使用目标颜色\nB. 深度测试将纹理坐标转到世界坐标\nC. 光栅化确定采样覆盖\nD. 图元装配处理顶点连接关系", "answer": "ACD"}
+{"question": "【不定项】哪些属于 cuFFT 计划能够描述或约束的信息？\nA. 变换尺寸\nB. 批次数量\nC. 变换后每个频点的幅值\nD. 每个输入样本的具体数值", "answer": "AB"}
+{"question": "【不定项】A 为 15×21，B 为 21×10。以下哪些是 C=A×B 的合法零基下标？\nA. (20,0)\nB. (15,9)\nC. (14,9)\nD. (14,10)", "answer": "C"}
+{"question": "【不定项】下列哪些机制能直接实现寄存器虚拟化所需的逻辑号与物理位置解耦？\nA. 让所有线程写相同逻辑寄存器就共享同一物理值\nB. 由映射表跟踪当前物理位置\nC. 永久关闭所有寄存器回填\nD. 固定所有数据只能保留在线性主机数组", "answer": "B"}
+{"question": "【不定项】希望不同数据分片的 H2D 与计算真正重叠，以下哪些因素应检查？\nA. 流间是否存在阻塞依赖\nB. 缓冲区是否足以避免过早复用\nC. 设备是否支持复制与执行并发\nD. 主机数据是否放在适用的页锁定区", "answer": "ABCD"}
+{"question": "【不定项】两个处理器共用托管分配，哪些说法正确？\nA. 物理页永远同时存于所有设备\nB. 可以用同一指针表示该分配\nC. 无需考虑任何读写同步\nD. 访问模式可能影响迁移代价", "answer": "BD"}
+{"question": "【不定项】对多 GPU 数据通路，哪些判断正确？\nA. 开启单向访问不代表反方向同步开启\nB. 经主机转发可能多一次中间搬运\nC. 对等访问支持可按设备对检查\nD. 统一虚拟地址不保证任意两卡可以直接访问", "answer": "ABCD"}
+{"question": "【不定项】哪些情况可能使动态合并活跃线程的收益低于按通道利用率估算的上限？\nA. 重组需要跨束状态管理\nB. 同路径线程在不同时间就绪\nC. 重新映射破坏了部分访问局部性\nD. 等待重组减少了可发射的独立束", "answer": "ABCD"}
+{"question": "【不定项】下列哪些停顿直接属于结构冒险？\nA. 后继等待前一条的结果值\nB. 两条已就绪指令同拍争用唯一除法单元\nC. 遇到未决条件跳转\nD. 等待用户输入数据文件", "answer": "B"}
+{"question": "【不定项】关于同一进程组中的阻塞式 MPI_Barrier，哪些说法正确？\nA. 返回时组内所有成员都已进入该屏障\nB. 能替代所有点对点数据交换\nC. 同步所有未关联的 GPU 流\nD. 自动汇总各进程数组到根进程", "answer": "A"}
+{"question": "【不定项】采用标准 IEEE 语义且不触发陷阱，哪些表达式的结果为 NaN？\nA. 0.0/0.0\nB. 2.0/正零\nC. 正无穷减正无穷\nD. 1.0/正无穷", "answer": "AC"}
+{"question": "【不定项】一条分支路径发生长访存等待，另一子组已就绪。哪些是多路径执行可能提供的好处？\nA. 所有访存延迟降为零\nB. 两个子组的写操作自动具有全局一致顺序\nC. 用另一条路径的执行覆盖部分等待\nD. 让已就绪子组继续发射", "answer": "CD"}
+{"question": "【不定项】pitch 为字节数，base 为 float*，float 占 4 B，pitch 是 4 的倍数。哪些表达式得到第 r 行的正确 float 指针？\nA. (float*)((char*)base+r*pitch)\nB. base+r*(pitch*4)\nC. base+r*pitch\nD. base+r*(pitch/4)", "answer": "AD"}
+{"question": "【不定项】以下循环均从 i=1 开始，每个 i 执行一次。数组足够长、互不别名、初值已给。哪些可不加同步直接并行并保持一般串行结果？\nA. a[i]=a[i-1]+1\nB. a[i]=2*a[i]\nC. b[i]=a[i-1]+a[i]\nD. b[0]+=a[i]", "answer": "BC"}
+{"question": "【不定项】自动比较不同 Triton 块参数时，哪些做法能作为可信性能结论的依据？\nA. 以相同输入形状和数值标准核验候选，再做一致的计时\nB. 只用最大块配置代表所有候选\nC. 把输出错误但最快的配置选为最优\nD. 忽略异步执行直接拿提交时间当核耗时", "answer": "A"}
+{"question": "【不定项】正整数 N 与块长 B，算术不溢出。哪些整数表达式对任意 N、B 都给出恰好覆盖 N 项的最小块数？\nA. N/B\nB. (N+B)/B\nC. 1+(N-1)/B\nD. N/B+1", "answer": "C"}
+{"question": "【不定项】按常规 BLAS 命名和正步长向量约定，哪些成立？\nA. C 通常表示单精度复数\nB. S 必然表示有符号 32 位整数\nC. D 通常表示双精度实数\nD. 步长 2 表示相邻逻辑项间隔两个元素位置", "answer": "ACD"}
+{"question": "【不定项】按一维进程链切分网格，内部进程要与左右邻居交换数据。哪些做法能帮助写出正确的通信程序？\nA. 在通信完成前保护正在使用的发送缓冲\nB. 匹配送达方向、标签和邻居编号\nC. 读取接收区前确认对应接收完成\nD. 假定所有阻塞发送都能无限缓冲", "answer": "ABC"}
+{"question": "【不定项】线程数等于含晕区的一维输入块宽，每线程负责一个输入，输出块比输入块窄。哪些做法正确？\nA. 仅一部分线程做最终乘加\nB. 仅输出线程进入要求全块参加的屏障\nC. 让所有输入线程无保护地写满同宽输出块\nD. 晕区线程可以参加共享加载", "answer": "AD"}
+{"question": "【不定项】宽 W、高 H 的行主序图像，(x,y) 为非负列行。哪些式子可正确使用？\nA. 线性号为 y*W+x\nB. 由合法线性号 p 得 y=p/W，取整数商\nC. 由 p 得 x=p%H 对所有矩形都成立\nD. 合法条件为 x<W 且 y<H", "answer": "ABD"}
+{"question": "【不定项】单个热点计数器限制最多发放七张票。每个线程尝试领取一张，有效票号从 0 开始。下面的初始原子加法只用于读当前值。\n```cpp\n__device__ int ticket(unsigned *counter, unsigned cap) {\n    unsigned seen = atomicAdd(counter, 0u);\n    while (seen < cap) {\n        unsigned next = seen + 1u;\n        unsigned old = atomicCAS(counter, seen, next);\n        if (old == seen) {\n            return (int)seen;\n        }\n        seen = old;\n    }\n    return -1;\n}\n__global__ void reserve(unsigned *counter, int *slot) {\n    unsigned i = blockIdx.x*blockDim.x + threadIdx.x;\n    int t = ticket(counter, 7u);\n    slot[i] = t;\n}\nvoid test(unsigned *count, int *out) {\n    unsigned start = 2;\n    cudaMemcpy(count, &start, sizeof(start), cudaMemcpyHostToDevice);\n    reserve<<<2,32>>>(count, out);\n    cudaDeviceSynchronize();\n}\n```\n仅调用一次 test，out 至少 64 项，两个设备数组独立。调用成功，无其他访问，所有线程最终结束。按设备范围原子语义，以下哪些结论必然成立？\nA. 恰好 5 个线程拿到非负票号\nB. out[0] 必定为 2\nC. 最终计数为 7，非负票号之和为 20\nD. 每次 atomicCAS 失败后，必须再调用一次 atomicAdd 才能得到可供下一轮尝试的值", "answer": "AC"}
+{"question": "【不定项】在读写共享且切换方向需周转时间的总线上，哪些变化直接减少频繁换向的次数？\nA. 把每个连续写拆成更小且与读交替的写\nB. 让所有读和写严格交替\nC. 增加地址字段位数\nD. 在不破坏依赖的前提下把同方向传输成批安排", "answer": "D"}
+{"question": "【不定项】对于一次加载的请求合并，哪些表述在不依赖缓存命中率的前提下仍成立？\nA. 凡 L1 命中一定只有一个活跃线程\nB. 合并的定义要求前一时刻已读过相同数据\nC. 凡合并访问必定 L1 命中\nD. 同条指令内多个 lane 的邻近地址可能合成较少的下级请求", "answer": "D"}
+{"question": "【不定项】判断 CUDA 表达式最终是否使用融合乘加，哪些检查有帮助？\nA. 把 PTX 行数视作硬件周期数\nB. 只数源文件的加号\nC. 核实运行时选中的目标代码版本\nD. 反汇编对应目标架构的机器码", "answer": "CD"}
+{"question": "【不定项】Triton GEMM 将程序编号到输出 tile 的映射由单纯行序换成分组行序，哪些目标合理？\nA. 在不改尺寸时把数学乘法数减半\nB. 缩短某些被复用数据的访问间隔\nC. 保证所有架构吞吐严格翻倍\nD. 增加邻近程序对部分输入块的缓存复用机会", "answer": "BD"}
+{"question": "【不定项】容器有 12 项，调用使用半开区间 [begin()+3,begin()+9) 的算法。哪些零基索引属于该半开区间？\nA. 9\nB. 10\nC. 8\nD. 2", "answer": "C"}
+{"question": "【不定项】记分板仅跟踪尚未完成的目的寄存器，不支持重命名。某束 R9 待写。哪些同束指令会因该记录受限？\nA. 读 R1 写 R9\nB. 读 R9 写 R3\nC. 只读 R6 写 R7\nD. 只读 R1 和 R2 写 R4", "answer": "AB"}
+{"question": "【不定项】小型近端寄存器文件已满，R2 已死亡，R5 仍会被读且只有近端副本有效。现需为 R7 腾出一项，哪些处理不会丢失后续所需数据？\nA. 把 R5 转存到另一处可追踪的寄存器位置再释放原位置\nB. 淘汰 R2 且不写回\nC. 先把 R5 写回大文件再淘汰它\nD. 直接用 R7 覆盖 R5，沿用大文件中的旧 R5", "answer": "ABC"}
+{"question": "【不定项】按以直接后支配点为重汇合点的典型栈式方案，哪些信息有助于恢复挂起路径？\nA. 该路径对应的活跃线程掩码\nB. 拟重汇合的程序位置\nC. 该图像文件的压缩格式\nD. 挂起路径的指令地址", "answer": "ABD"}
+{"question": "【不定项】在每 SM 资源上限固定的模型中，哪些变化可能降低同时驻留的块数？\nA. 只增加网格中等待运行的块数且保持每块不变\nB. 增加每块动态共享内存\nC. 增加每块线程数\nD. 增加每线程寄存器数", "answer": "BCD"}
+{"question": "【不定项】某应用每分片内部都有 H→K→D 依赖，各分片互相独立。哪些优化可能改善流水？\nA. 分批按阶段提交以减轻复制队首阻塞\nB. 每次提交前都插入一次全设备同步来最大化重叠\nC. 设置多套输入输出缓冲\nD. 用事件管理缓冲复用", "answer": "ACD"}
+{"question": "【不定项】在一维 CUDA 块的同一完整 warp 内，哪些量一定对所有线程相同？\nA. threadIdx.x%32\nB. blockIdx.x\nC. blockDim.x\nD. threadIdx.x", "answer": "BC"}
+{"question": "【不定项】二维图像坐标 x、y 有符号，合法范围 [0,W)、[0,H)。哪些条件单独用作加载判据即可保证且恰好接受全部合法坐标？\nA. 0≤y*W+x<W*H\nB. x<W 且 y<H\nC. x≥0 且 y≥0\nD. 0≤x<W 且 0≤y<H", "answer": "D"}
+{"question": "【不定项】关于把次正规输出直接冲零的处理，哪些判断合理？\nA. 可能改变判断是否为零的分支\nB. 会影响零附近数值的相对误差\nC. 微小非零结果可能变成零\nD. 可使原本渐进的下溢变得突然", "answer": "ABCD"}
+{"question": "【不定项】共享 float tile 按行存放，32 个 bank 按元素序号取模。32 个线程读固定列的相邻 32 行，哪些行距能使每个线程落入不同 bank？\nA. 48 个元素\nB. 31 个元素\nC. 34 个元素\nD. 33 个元素", "answer": "BD"}
+{"question": "【不定项】以下哪些访问具有明确的时间局部性？\nA. 每次读取互异且从不回访的随机地址\nB. 单次顺序扫过从不重用的大数组\nC. 短时间重复读取同一小查找表\nD. 反复取同一个滤波系数", "answer": "CD"}
+{"question": "【不定项】乘法 A[M,K]×B[K,N] 的通用共享内存分块，哪些保护需要考虑？\nA. A 的行与 K 维越界\nB. B 的 K 维与列越界\nC. 参加块级同步的线程保持一致\nD. 最终写 C 时行列均有效", "answer": "ABCD"}
+{"question": "【不定项】基于计算结果比较来检测 warp 内统一值，哪些因素应纳入设计？\nA. 压缩标志与数据的一致性\nB. 各 lane 值比较的硬件开销\nC. 检测延迟对写回时序的影响\nD. 部分活跃时未写通道保留的旧值", "answer": "ABCD"}
+{"question": "【不定项】普通 CUDA 块中声明 __shared__ float s[256]，不使用集群。哪些说法正确？\nA. 块内可以协同写读\nB. 生命周期覆盖同进程所有后续核\nC. 跨线程读写相关时要保证顺序\nD. 不同块各有自己的实例", "answer": "ACD"}
+{"question": "【不定项】规定按同一条动态加载指令涉及的不同对齐扇区计数，不考虑缓存。哪些因素可能影响计数？\nA. 每 lane 的访问宽度\nB. 访问起始地址对齐\nC. 相邻 lane 的地址步长\nD. 活跃 lane 集合", "answer": "ABCD"}
+{"question": "【不定项】OpenCL C 内核将逐行数据按二维工作组分段归约。主机选择 global_work_size=(12,6)，local_work_size=(4,3)，global_work_offset=(5,7)。\n```c\n__kernel void group_sum(__global const int *x,\n                        __global int *out) {\n    __local int buf[12];\n    int lx = get_local_id(0);\n    int ly = get_local_id(1);\n    int t = 4*ly + lx;\n    int i = get_global_id(0)-get_global_offset(0);\n    int j = get_global_id(1)-get_global_offset(1);\n    buf[t] = x[12*j+i];\n    barrier(CLK_LOCAL_MEM_FENCE);\n    for (int live=12; live>1; live=(live+1)/2) {\n        int next = (live+1)/2;\n        if (t < live/2) {\n            buf[t] += buf[t+next];\n        }\n        barrier(CLK_LOCAL_MEM_FENCE);\n    }\n    int g = get_group_id(1)*3 + get_group_id(0);\n    if (t == 0) out[g] = buf[0];\n}\n```\n输入 x[k]=k，对 k=0…71 成立，out 至少 6 项，互不重叠。启动成功且已等待命令完成。哪些描述正确？\nA. 共有 6 个工作组，每组对 12 个值求和\nB. live=3 时，buf[1] 原样保留，下一轮才并入 buf[0]\nC. 组号 (1,0) 的结果写入 out[1]，其值为 210\nD. 组内所有工作项到达相同的屏障，末次屏障不要求其他组也已完成", "answer": "ABCD"}
+{"question": "【不定项】考虑静态按最深嵌套预留与动态共享栈池的差别，哪些判断合理？\nA. 共享池需要考虑耗尽与分配开销\nB. 浅分支工作负载可能浪费静态栈空间\nC. 共享池可复用其他束空闲容量\nD. 共享以后程序便不会再产生嵌套分支", "answer": "ABC"}
+{"question": "【不定项】OpenCL 主机端哪些做法正确？\nA. 把一组的 barrier 当作全设备同步\nB. 按参数索引调用 clSetKernelArg\nC. 等待未完成的输入传输后再复用其主机源区\nD. 将所有缓冲视作可跨不相关 context 直接混用", "answer": "BC"}
+{"question": "【不定项】相同作业且计量范围一致，哪些指标定义成立？\nA. 总耗电量除以任务数为单位任务能耗\nB. 提交到完成的间隔为响应时间\nC. 晶体管个数就是端到端延迟\nD. 任务数除以总时间为平均吞吐", "answer": "ABD"}
+{"question": "【不定项】两个长度均为 N 的 FP32 向量逐元素相加，每个输入项读一次，单独存储的 FP32 输出每项写一次。哪些计数符合逻辑工作量？\nA. 输出写 4N 字节\nB. 逻辑加法数 N\nC. 每路 N 项，合计读 8N 字节\nD. 有效带宽可按 12N 字节除以时间估算", "answer": "ABCD"}
+{"question": "【不定项】在按教程手写流水的 Ascend C 核中，PipeBarrier<PIPE_V>() 能直接约束哪些依赖？\nA. 同一向量流水内前一条 Mul 写完后紧随的 Add 才读\nB. 跨 MTE2 与 V 的搬入就绪通知\nC. 不同逻辑核间全局汇合\nD. Host 等待整个设备结束", "answer": "A"}
+{"question": "【不定项】关于标准两段式 aclnnAdd 调用，哪些说法成立？\nA. 第一段返回成功就表明输出数值可读\nB. 第二段提交后须等相关使用结束才能复用同一工作区给无序并发任务\nC. 第二段接收第一段返回的执行器\nD. 第一段可取得 workspace 字节数", "answer": "BCD"}
+{"question": "【不定项】总长 3072 个 float，4 个逻辑块均分，每片 96 项，b=2 的块采用相对自身起点的 GM 视图。哪些判断正确？\nA. 每块正好循环 8 轮\nB. 该块最后一轮相对起点偏移为 672 项\nC. 该块首元素的全局下标是 1536\nD. 每块长 768 项", "answer": "ABCD"}
+{"question": "【不定项】按 AscendCL 常规成功路径，以下哪些配对能正确释放先前取得的相应资源？\nA. aclrtCreateStream 与 aclrtDestroyStream\nB. aclrtSetDevice 与 aclrtDestroyStream\nC. aclrtMalloc 与 aclrtFree\nD. aclInit 与 aclrtFree", "answer": "AC"}
+{"question": "【不定项】使用标准 TQue 输入路径，哪些操作通常在 CopyIn 生产者一侧完成？\nA. 从已绑定的 GlobalTensor 搬入数据\nB. 通过 AllocTensor 申请局部缓冲\nC. 调用 EnQue 交给后续计算\nD. 通过输出队列的 DeQue 领取最终结果", "answer": "ABC"}
+{"question": "某寄存器的基值为 11、通道步长为 −2。按从 0 起的 lane 编号，lane 9 的值为 ____。", "answer": "-7"}
+{"question": "空缓存依次收到针对行 A、B、A、C、B、A 的读缺失，均在返回前到达；同一行完全合并且资源充足。向下级共发 ____ 次读。", "answer": "3"}
+{"question": "若字节行距为 768，像素由连续 4 个 8 位通道构成，跨行移动等价于移动 ____ 个像素大小。", "answer": "192"}
+{"question": "源色分量 0.8、目标分量 0.2，按 0.25×源+0.75×目标混合，结果为 ____。", "answer": "0.35"}
+{"question": "一次实际搬运 5 个 32 B 扇区，有用的 24 个 float 各占 4 B。有效字节占比为 ____ %。", "answer": "60"}
+{"question": "一个可共享 96 栈项的池，当前 12 个 warp 平均各占 5 项，池内仍空闲 ____ 项。", "answer": "36"}
+{"question": "寄存器阵列从保持态唤醒要 4 个完整周期，必须在周期 21 起点就绪，最迟应在周期 ____ 起点发起唤醒。", "answer": "17"}
+{"question": "某 bank 初始无开行且采用开页策略，依次访问行 4、4、1、1、1、4。按顺序不重排，发生 ____ 次行命中。", "answer": "3"}
+{"question": "将 32 份 32 位标量改存为一个 32 位基值和 32 个各 8 位的增量，不计其他字段，共需要 ____ 字节。", "answer": "36"}
+{"question": "按 bank=(R+2w) mod 8 交错布局，连续 8 个 warp 各取同一寄存器 R。它们共用到 ____ 个不同 bank。", "answer": "4"}
+{"question": "一个块中有两个静态共享数组，分别含 96 个 float 和 32 个 double，每块合计静态共享内存为 ____ 字节。忽略额外开销，float 为 4 B、double 为 8 B。", "answer": "640"}
+{"question": "寄存器采用 bank=R mod 6 的映射，编号 5、17、23、30、32 共命中 ____ 个不同 bank。", "answer": "3"}
+{"question": "在 OpenCL C 中查询第二维工作项的全局编号，调用 ____(1)。仅填函数名。", "answer": "get_global_id"}
+{"question": "gridDim=(3,4,2)，blockDim=(8,4,2)，本次网格共启动 ____ 个线程。", "answer": "1536"}
+{"question": "行主序二维数组紧密存放，每行 37 项。线性号 300 所对应的零基列号为 ____。", "answer": "4"}
+{"question": "一段 CUDA 核在共享内存中交替使用两个缓冲区。读取和算术均为 IEEE binary32，__fadd_rn 每次独立按最近偶数舍入，禁止重排。\n```cpp\n__global__ void merge8(float *out) {\n    __shared__ float v[2][8];\n    const float a[8] = {\n        16777216.0f, 1.0f, 3.0f, 1.0f,\n        1.0f, 1.0f, 2.0f, 2.0f\n    };\n    int t = threadIdx.x;\n    int src = 0;\n    v[src][t] = a[t];\n    __syncthreads();\n    for (int n = 8; n > 1; n >>= 1) {\n        int dst = 1-src;\n        if (t < n/2) {\n            float p = v[src][2*t];\n            float q = v[src][2*t+1];\n            v[dst][t] = __fadd_rn(p,q);\n        }\n        __syncthreads();\n        src = dst;\n    }\n    if (t == 0)\n        out[0] = __fadd_rn(v[src][0], -16777216.0f);\n}\n```\n只启动 merge8<<<1,8>>>，out 有效。已知 16777216=2²⁴。考虑每层配对的先后次序，完成后 out[0] 的值为 ____，只填一个数。", "answer": "10"}
+{"question": "单向有效带宽为 25 GB/s 时，传输 75 MB 至少用 ____ ms。采用十进制单位，忽略固定开销。", "answer": "3"}
+{"question": "一行 1541 元素，使用单个不小于行长的最小 2 的幂作为块长，需掩掉 ____ 个位置。", "answer": "507"}
+{"question": "固定规模作业单卡 120 秒，4 卡 40 秒。按加速比除以卡数，效率为 ____ %。", "answer": "75"}
+{"question": "简化格式的指数用 4 位表示，偏置为 7。实际指数 +3 对应的无符号十进制编码是 ____。", "answer": "10"}
+{"question": "OpenMP 的并行区域内，查询当前实际团队线程总数应调用 ____，填写函数名。", "answer": "omp_get_num_threads"}
+{"question": "GPU 维护每束尚未写回的目标寄存器，用于在发射时判定相关性。该硬件结构叫 ____。", "answer": "记分板"}
+{"question": "对一个包含 25 个子请求的访问，第一轮接受 16 个，第二轮从剩余中接受 6 个。还要处理 ____ 个。", "answer": "3"}
+{"question": "二维可分离矩形滤波器，先横向 7 点再纵向 5 点，两遍均生成同样多的内部点。平均每最终输出需 ____ 次乘法。", "answer": "12"}
+{"question": "长度 9 的窗口沿一维数组平移 2 项，相邻两窗口恰有 ____ 项重合。", "answer": "7"}
+{"question": "双缓冲时需同时保存两套输入，每套含 A、B 各一块 32×32 的 FP16 数据，每项 2 B，总计 ____ KiB。", "answer": "8"}
+{"question": "IEEE binary64 去掉 1 位符号与 11 位指数后，还剩 ____ 位显式小数。", "answer": "52"}
+{"question": "矩阵乘的 K=103，每段覆盖 16 项，最后一段需要补零 ____ 项。", "answer": "9"}
+{"question": "要把进程编号写入 rank，补全 C 接口 ____(MPI_COMM_WORLD,&rank)。", "answer": "MPI_Comm_rank"}
+{"question": "正向步长为 3，长度为 7，首项为底层数组下标 2，则最后读取的下标为 ____。", "answer": "20"}
+{"question": "补全调用的函数名，____(d,h,nBytes,cudaMemcpyHostToDevice,s)，要求显式指定流并进行异步拷贝。", "answer": "cudaMemcpyAsync"}
+{"question": "按 Flynn 分类，一个指令流同时作用于多组不同数据，常用英文缩写为 ____。", "answer": "SIMD"}
+{"question": "沿 z 将 96 层等分给 4 个进程，非周期边界。每个相邻界面两侧各保留对面 1 层副本，物理边界不增层。各进程合计占 ____ 层。", "answer": "102"}
+{"question": "在 CUDA 运行时中，给当前主机线程指定设备编号 2，需要调用 ____(2)。填函数名。", "answer": "cudaSetDevice"}
+{"question": "6 个分区以 64 B 为交错粒度轮转，相同分区的相邻交错片段起点之间相隔 ____ B。", "answer": "384"}
+{"question": "一个 64 通道调度组的成员向量每通道 1 bit。若存放 12 个这样的向量且无其他字段，共 ____ 字节。", "answer": "96"}
+{"question": "锁字空闲值为 0、加锁值为 1，按 CUDA 默认设备作用域、无后缀的原子比较交换接口填入函数名 ____(&lock,0,1)。", "answer": "atomicCAS"}
+{"question": "32 个长度 64 的实数序列分别做异地 R2C，按紧密非冗余半谱存储，合计需要 ____ 个复数槽。", "answer": "1056"}
+{"question": "设备上有时间列和类别列，另有一个向量保存原始编号。先按时间排序，再按类别升序整理，同时保留同一类别内的时间先后。\n```cpp\nvoid reorder(thrust::device_vector<int>& time,\n             thrust::device_vector<int>& cls,\n             thrust::device_vector<int>& id) {\n    int n = (int)time.size();\n    thrust::sequence(id.begin(), id.end());\n    auto records = thrust::make_zip_iterator(\n        thrust::make_tuple(cls.begin(), id.begin()));\n    thrust::sort_by_key(time.begin(), time.end(), records);\n    thrust::device_vector<int> k(n);\n    thrust::device_vector<int> v(n);\n    thrust::copy(cls.begin(), cls.end(), k.begin());\n    thrust::copy(id.begin(), id.end(), v.begin());\n    auto first = k.begin();\n    auto last = k.end();\n    auto payload = v.begin();\n    thrust::____(first, last, payload);\n    cls.swap(k);\n    id.swap(v);\n}\n```\n输入 time 全部互异，cls 允许重复，三个向量长度相同且互不别名，长度可用 int 表示。time 仅用于第一轮，无需再和输出对齐。第二轮只许替换空缺处，必须对任意合法输入保证同类内顺序，并同步重排编号。应填写哪个不带命名空间的 Thrust 函数名？", "answer": "stable_sort_by_key"}
+{"question": "存储接口宽 64 bit，连续一次突发传送 8 个这样的数据拍，净载荷为 ____ 字节。", "answer": "64"}
+{"question": "Triton 中采用 tl.____(a,b) 表达两个兼容二维块的矩阵乘积，填写函数名。", "answer": "dot"}
+{"question": "常见栈式 SIMT 实现按分支的直接后支配点安排重汇合。直接后支配点的常用英文缩写为 ____。", "answer": "IPDOM"}
+{"question": "总数据容量 16 KiB、行长 128 B，每行按四个扇区各用一个有效位。仅这些有效位共 ____ 字节。", "answer": "64"}
+{"question": "16 个 bank 按字序号轮转，无额外偏移，零基字地址 173 映射到 bank ____。", "answer": "13"}
+{"question": "一维 NDRange 有 2304 个工作项，均匀工作组大小为 96，则共有 ____ 个工作组。", "answer": "24"}
+{"question": "普通 cudaMalloc 分配的显存，完成所有相关操作后用对应的同步释放函数 ____ 回收，填写 API 名。", "answer": "cudaFree"}
+{"question": "逻辑 warp 宽 64，物理通路宽 16，全部活跃且每拍处理一片。完成一条逻辑算术指令的所有通道至少需 ____ 拍。", "answer": "4"}
+{"question": "16 个块各含 128 个线程，每线程原需一次全局加法。改为每块聚合后仅做一次全局加法，少了 ____ 次全局加法。", "answer": "2032"}
+{"question": "与 PTX 区分时，通常把特定架构的 NVIDIA GPU 原生汇编简称为 ____。", "answer": "SASS"}
+{"question": "在 import triton.language as tl 的核中，要取得当前程序实例沿第 0 轴的编号，填写 tl.____(0) 的函数名。", "answer": "program_id"}
+{"question": "Ascend C 类使用队列完成逐片加常数。X 和 Y 是覆盖整个 GM 数组的 GlobalTensor<float>，每个逻辑块有自己的输入、输出队列和缓冲，已使用 AscendC 命名空间。\n```cpp\n__aicore__ inline void Run() {\n    const uint32_t T = 64;\n    const uint32_t tiles = 17;\n    uint32_t stride = GetBlockNum();\n    uint32_t first = ____();\n    for (uint32_t j = first; j < tiles; j += stride) {\n        uint32_t offset = j*T;\n        auto u = inQ.AllocTensor<float>();\n        DataCopy(u, X[offset], T);\n        inQ.EnQue(u);\n        auto x = inQ.DeQue<float>();\n        auto r = outQ.AllocTensor<float>();\n        Adds(r, x, 1.0f, T);\n        outQ.EnQue(r);\n        inQ.FreeTensor(x);\n        auto z = outQ.DeQue<float>();\n        DataCopy(Y[offset], z, T);\n        outQ.FreeTensor(z);\n    }\n}\n```\nHost 启动 5 个逻辑块，数组各有 1088 项且首址满足对齐。要求第 2 号逻辑块恰好处理片号 2、7、12，所有片合计处理一次。空缺处应使用哪个无参数内置函数？仅填函数名。", "answer": "GetBlockIdx"}
+{"question": "结果 r 已在本地写好，qz 是产生 r 的输出队列。补全 qz.____(r);，把它提交给搬出阶段。", "answer": "EnQue"}
+{"question": "Ascend C 要把局部 float 张量 y 的前 n 项统一置为 1，填写 AscendC::____<float>(y,1.0f,n); 的函数名。", "answer": "Duplicate"}
+{"question": "AscendCL 已完成初始化。当前线程选用设备 2，填写函数名 ____(2);。", "answer": "aclrtSetDevice"}
+{"question": "Ascend C 的输入已入队，消费端需要领取一个 float 局部张量。补全 auto x = inQ.____<float>();。", "answer": "DeQue"}
+{"question": "已使用 AscendC 命名空间。要把启动的逻辑块总数写入变量，补全 uint32_t total = ____();。", "answer": "GetBlockNum"}
+{"question": "已使用 AscendC 命名空间，局部 float 张量 a 的每一项加 0.25f 得到 b。填写 ____(b,a,0.25f,n); 的函数名。", "answer": "Adds"}
+{"question": "Ascend C 中取局部张量 x 各元素的自然指数，补全 AscendC::____(out,x,n);。", "answer": "Exp"}
+{"question": "已用 aclnn 接口成功查询加法算子的工作区大小，执行器 exec 和工作区 work 也已就绪。填入第二段函数名 ____(work,bytes,exec,s);。", "answer": "aclnnAdd"}
+{"question": "GlobalTensor<float> dst 已声明。补全成员名 dst.____((__gm__ float*)z + offset, length);，将视图绑定到指定区域。", "answer": "SetGlobalBuffer"}
+{"question": "控制流为 S→B，B 真到 X、假到 Y，X 和 Y 都到 J，J→E，无其他边。8 个 lane 初始全活跃，真条件为 lane 号除以 3 余 1，最低位对应 lane 0。X 有 6 条指令，Y 有 2 条。求 J 的直接支配点、B 的直接后支配点、两路十六进制活跃掩码，以及串行发射两路时仅计分支体的有效通道槽比例。", "answer": "J 的直接支配点是 B\nB 的直接后支配点是 J\n真路成员 1、4、7，对应 0x92\n假路掩码 0x6D\n有效槽 3×6+5×2=28，总槽 8×8=64，比例 43.75%"}
+{"question": "设 int 占 4 B，h 已初始化，有 513 个元素。错例为 int *d; cudaMalloc((void**)&d,513); cudaMemcpy(h,d,513,cudaMemcpyHostToDevice); inc<<<2,256>>>(d,513);。固定每块 256 个线程，每个线程只访问全局线性下标对应的一项，核内有边界保护。请修正分配、上传和最小网格，说明如何同步查错，再给出结果读回与释放。", "answer": "cudaMalloc((void**)&d,513*sizeof(int)) 分配 2052 B\ncudaMemcpy(d,h,2052,cudaMemcpyHostToDevice) 上传\ninc<<<3,256>>>(d,513) 覆盖尾项\n检查启动错误并检查 cudaDeviceSynchronize 的返回值以定位异步错误\ncudaMemcpy(h,d,2052,cudaMemcpyDeviceToHost) 后 cudaFree(d)"}
+{"question": "OpenCL 均匀二维网格全局大小 (80,48)、局部大小 (10,6)、全局偏移 (7,3)。对组号 (4,5)、局部号 (8,1) 的工作项，求总组数、每组工作项数、全局坐标，以及以偏移处为原点、宽 80、x 最快的零基线性号。若下一阶段依赖所有组完成，能否只用一次组内 barrier？给出处理方法。", "answer": "8×8=64 组\n每组 10×6=60 个工作项\n全局坐标 (55,34)\n相对坐标 (48,31)，线性号 31×80+48=2528\n组内 barrier 不够，分为两次内核提交，用有序队列或事件依赖保证阶段顺序"}
+{"question": "通信域 C 内 4 个 MPI 进程按 z 构成周期环，每进程一张 GPU，rank 为域内编号。float* x 指向本地第 0 层，独占 [0,14)，同一分配前后各留两层。每层 P=1200 个 float，每项 4 B。step(a,b,s) 将依赖半径为 2 的差分核排入流 s，读 x，写独立新场 [a,b)。\n```cpp\nint L=(rank+3)%4, R=(rank+1)%4, n=2*P;\nsize_t bytes=n*sizeof(float);\nMPI_Request q[4];\nMPI_Irecv(hL,n,MPI_FLOAT,L,1,C,&q[0]);\nMPI_Irecv(hR,n,MPI_FLOAT,R,0,C,&q[1]);\ncudaMemcpyAsync(sL,x,bytes,D2H,tx);\ncudaMemcpyAsync(sR,x+12*P,bytes,D2H,tx);\ncudaStreamSynchronize(tx);\nMPI_Isend(sL,n,MPI_FLOAT,L,0,C,&q[2]);\nMPI_Isend(sR,n,MPI_FLOAT,R,1,C,&q[3]);\nstep(2,12,calc);\nMPI_Waitall(4,q,MPI_STATUSES_IGNORE);\ncudaMemcpyAsync(x-n,hL,bytes,H2D,tx);\ncudaMemcpyAsync(x+14*P,hR,bytes,H2D,tx);\nstep(0,2,calc);\nstep(12,14,calc);\n```\nD2H、H2D 为对应复制方向，四个主机区独立且锁页。tx 与 calc 是无隐式依赖的非阻塞流。只计 MPI 消息的有效载荷。求 rank 0 的 hR 对应哪一进程的哪些层、全环一步总发送字节数、可独立计算的层区间。指出末尾竞态，并用一个事件修复，保留内部计算与通信重叠。", "answer": "rank 0 的 hR 从 rank 1 收到标签 0 的 sL，即该邻居的本地 [0,2) 层。\n每条消息 2×1200×4=9600 B，4 个进程各发 2 条，全环共 76800 B。只计发送有效载荷。\n内部范围 [2,12)，即第 2 至 11 层。其半径 2 邻域全部落在本地 [0,14)。\nMPI_Waitall 只确认主机通信结束。calc 流的两次边缘更新可能抢在 tx 流的晕区回传完成前读取旧值。\n在第二次 H2D 后向 tx 插入 cudaEventRecord(e,tx)，在首个边缘 step 前插入 cudaStreamWaitEvent(calc,e,0)，e 已创建。等价的同一事件依赖也可。"}
+{"question": "10 个长度 30 的实数序列，每实数 4 B、复数 8 B，做批量一维 R2C，采用 cuFFT 常规非冗余复数布局，无额外行距。求每个序列的非冗余频点数、全部异地输出字节数、原地计算每个序列必须保留的最小实数槽和比原始逻辑输入多出的总字节数，解释为何能少存负频率部分。", "answer": "每批 floor(30/2)+1=16 个频点\n异地输出 10×16×8=1280 B\n原地每批 32 个实数槽\n共多 10×2×4=80 B\n实数序列的离散频谱共轭对称，负频率可由对应正频率恢复"}
+{"question": "对一行 1000 个有限 FP32 元素做 Softmax，一个 Triton 程序处理一行，输出 FP32，有效输入读一次、输出写一次。取覆盖该行的最小二次幂块长。求块长与无效位置数，给出尾部加载哨兵和稳定归一化公式，最后计算中间量全在片上时该行一次读写的最低逻辑字节数。", "answer": "块长 1024\n无效位置 24\n加载用列号小于 1000 的掩码，其他位置置负无穷\nm=max(x)，y_i=exp(x_i−m)/Σexp(x_j−m)\n1000×4×2=8000 B，有效输出按掩码写回"}
+{"question": "缓存行 128 B，每行 4 个 32 B 扇区，初态全空。6 个单字节读地址依次为 0、12、63、64、130、156，返回前全部到达。同一扇区合并为一次下级请求，不同扇区分开取。求访问涉及的行数、扇区数、被合并的额外请求数、总下级字节数，以及若改为整行缺失取回能节省或多取多少字节。", "answer": "访问 0、1 两行\n绝对扇区编号集合为 0、1、2、4，共 4 个\n6−4=2 个额外请求被合并\n4×32=128 B\n整行需 2×128=256 B，多取 128 B"}
+{"question": "CUDA 核对行主序单通道图像做 5 列×3 行滑动求和。每块输出 8×6，块形状 (8,6)，网格向上取整。x、y 独立，float 占 4 B。图像外取零，水平方向半径 2、垂直方向半径 1。\n```cpp\n__global__ void box(const float *x, float *y, int W, int H) {\n    __shared__ float s[8][12];\n    int a=threadIdx.x, b=threadIdx.y;\n    int bx=8*blockIdx.x, by=6*blockIdx.y;\n    int t=b*8+a;\n    for (int k=t; k<96; k+=48) {\n        int r=k/12, c=k%12;\n        int i=by+r-1, j=bx+c-2;\n        int p=i*W+j;\n        s[r][c]=(p>=0 && p<W*H) ? x[p] : 0.0f;\n    }\n    __syncthreads();\n    int u=bx+a, v=by+b;\n    if (u>=W || v>=H) return;\n    float acc=0;\n    for (int r=0; r<3; ++r)\n        for (int c=0; c<5; ++c)\n            acc+=s[b+r][a+c];\n    y[v*W+u]=acc;\n}\n```\n取 W=19、H=13，关注块 (2,1)。求该块有效输出数、共享数组占用字节、修正边界后块内从 x 实际读取的项数。举一组被线性检查误接收的 (i,j) 并给出正确判断。最后说明为什么不能把越界输出线程的 return 提到协作加载前。", "answer": "块起点 (16,6)，剩余有效宽度 3，高度 6，故有 18 个有效输出。\n共享数组 8×12 个 float，共 384 B，边缘块仍按完整尺寸分配。\n在正确判断下，行 5…12 共 8 行，列 14…18 共 5 列，每个有效槽一次全局读，合计 40 项。\n例如 (5,19) 映射到 p=114，误读下一行第 0 列。应逐维判断 0<=i && i<H && 0<=j && j<W。给出任一等价反例和正确条件。\n部分无输出的线程仍负责有效输入或补零。提前退出会漏填共享槽，协作加载完成后要先同步再筛选输出。例如 t=3 仍需填 s[0][3]。"}
+{"question": "两个 warp 各一条独立指令，W0 和 W1 都要取 R0、R4、R2。4 个 bank 各有单读端口，每个收集槽可同时接收不同 bank 的数据，不支持跨 warp 广播。两束各占一槽，首拍同时就绪，无其他带宽限制。先按 bank=R mod 4 算各 bank 负载和最少拍数，再改成 bank=(R+w) mod 4，求新负载、最少拍数并给一组新方案取数安排。", "answer": "原 bank 0、1、2、3 负载为 4、0、2、0\n原方案至少且可用 4 拍\n新负载为 2、2、1、1\n新方案最少 2 拍\n首拍两束各取 R0 与 R2，第二拍两束各取 R4，或其他合法两拍方案"}
+{"question": "连续处理 7 个等长分片，每片先上传 2 ms、再计算 5 ms、最后下载 4 ms。三个单独引擎各自串行，缓冲足够且无其他开销。求全串行用时、首片用时、理想稳态间隔和全批完成时间。若两方向复制共用一个引擎，仅按资源占用，稳态每片用时下界改为多少？", "answer": "7×11=77 ms\n首片 11 ms\n独立引擎稳态间隔 5 ms\n11+6×5=41 ms\n共享复制需 2+4=6 ms，稳态资源下界为 6 ms"}
+{"question": "32 个 lane 的 xᵢ=3+2i，yᵢ=100−2i，i=0…31，均为 32 位整数。求 x+y 的形式和值，判断 x×y 能否用一个固定步长表示并写出依据。若只存 x 和 y，分别用 32 位基值与 32 位步长编码，忽略元数据，求原字节数、编码后字节数和节省比例。", "answer": "x+y 为统一值 103\n乘积含 −4i² 项，不能用单条固定步长表示\n原存储 32×2×4=256 B\n两个基值加两个步长共 16 B\n节省 240/256=93.75%"}
+{"question": "同一 bank 初态打开行 A，待处理读请求按到达顺序为 B、A、B、A、C。全部已入队，不考虑并行。行命中耗 2 拍，切换行并完成该读共耗 9 拍。分别给出严格先来先服务的命中数、耗时，和先处理当前行、再按最老等待行整组处理时的行序和耗时。若允许新请求持续到达，说明后者一项公平性风险。", "answer": "先来先服务无命中\n5×9=45 拍\n行优先顺序 A、A、B、B、C\n3 次命中与 2 次换行共 24 拍\n若持续有命中请求到达，其他行可能长期等待或饥饿"}
+{"question": "对宽 70、高 19 的图像以 blockDim=(16,8,1) 启动最小矩形网格，每线程一像素，越界直接返回。求网格形状、发出线程总数、越界线程数。按 x 最快、每束 32 线程，算右下末块有效线程数和其中既有活跃也有越界线程的 warp 数，并说明行覆盖。", "answer": "网格为 (5,3,1)\n15×128=1920 个线程\n1920−70×19=590 个越界\n末块 6 列 3 行共 18 个有效线程\n两束混合，每束两行，第一束覆盖前两行，第二束仅首行局部有效"}
+{"question": "400 次相同核调用在同一流中串行执行。P 方案首轮 JIT 支付一次 48 ms，每次执行 0.12 ms。S 方案预编译匹配架构，无 JIT，每次执行 0.16 ms。忽略其他开销。求两方案整批时间、哪种方案整批少用多少毫秒、含首轮在内总调用次数为多少时两者耗时相等，并说明为何首轮计时不能替代稳态比较。", "answer": "P 耗时 48+400×0.12=96 ms\nS 耗时 400×0.16=64 ms\nS 快 32 ms\n48/(0.16−0.12)=1200 次时相等\nJIT 是一次性成本，P 稳态单次更快，首轮却含编译时间"}
+{"question": "SM 上限 1536 线程、48 束、8 块、65536 个寄存器和 72 KiB 共享内存。每块 192 线程，每线程 48 个寄存器，每块共享 16 KiB。每束 32 线程，无额外粒度。分别计算线程与束数、寄存器、共享内存允许的块数，再求实际最大驻留块数与占用率。若共享内存降至 12 KiB，新的驻留块数和占用率是多少？", "answer": "每块 6 束，线程与束数各允许 8 块\n每块 9216 个寄存器，允许 7 块\n共享内存允许 4 块\n最小值 4 块，24/48=50%\n降至 12 KiB 后可驻留 6 块，36/48=75%"}
+{"question": "FP32 每步都按最近偶数舍入，禁止重排。令 a=2²⁴、b=1、c=−2²⁴。求 a 上方的相邻浮点间距、a+b 的浮点结果、(a+b)+c 与 (a+c)+b 的结果，最后解释这对修改 GPU 归约树有什么影响。", "answer": "a 上方间距为 2\na+b 在中点处舍入回 a\n先加 a 与 b 后总结果为 0\n先加 a 与 c 后总结果为 1\n加法分组变化可能导致末位或最终答案不同，不能假定并行归约等于固定顺序串行和"}
+{"question": "四个 32 线程 warp 的真路活跃人数依次为 5、9、14、4，其余均走假路。真路 8 条、假路 3 条指令。原方案每个非空路径逐束发射。理想重组可将同路线程任意装入 32 宽的束，每次发射耗一拍，无其他开销。求原发射数、重组后两路各有几束、新发射数。若压缩与恢复另耗 6 拍，总加速比多少？指出一个理想模型漏掉的潜在成本。", "answer": "原方案 4×(8+3)=44 次\n真路 32 人为 1 束，假路 96 人为 3 束\n重组后 1×8+3×3=17 次\n总加速比 44/(17+6)=44/23，约 1.91 倍\n例如等待同路径线程就绪、寄存器重映射或局部性损失，任举其一"}
+{"question": "一个完整的 32 线程 warp 中 lane t 读全局 float 元素 2t，再写共享数组 tile[t][0]。全局首址按 32 B 对齐，按不同的 32 B 扇区计数。共享按行紧密存放，行长 32 个 float，每项 4 B，32 个 bank 按字序号取模，每个 bank 每拍服务一个字。求全局扇区数、有效利用率、共享 bank 数与冲突度，再给一个同时能保持全局线程映射且消除共享冲突的改法。", "answer": "末项起址 248 B，触及 8 个扇区\n有效 128 B，请求 256 B，利用率 50%\n行距为 32 字，所有写入仅命中同一 bank\n同 bank 的地址均不同，为 32 路冲突\n把物理行距填充到 33 字，仍读取 2t，写入分散到 32 个 bank"}
+{"question": "AscendCL 语法题。设备已选定，s 是待创建的 aclrtStream，x 和 y 为已分配的设备地址，hx 和 hy 是主机地址，容量均为 B 字节。用同步拷贝，依次创建流、传入 hx、调用核、等待该流、回传至 hy、销毁流。填 5 个名称或方向枚举。①(&s); aclrtMemcpy(x,B,hx,B,②); scale<<<4,0,s>>>(x,y); ③(s); aclrtMemcpy(hy,B,y,B,④); ⑤(s);", "answer": "① aclrtCreateStream，创建流\n② ACL_MEMCPY_HOST_TO_DEVICE，把输入从主机传入设备\n③ aclrtSynchronizeStream，等待该流的计算\n④ ACL_MEMCPY_DEVICE_TO_HOST，将设备结果传回主机\n⑤ aclrtDestroyStream，销毁流"}
+{"question": "Ascend C 语法题。已 using namespace AscendC，X、Y 为绑定好的 GlobalTensor<float>，T=64，p 是对齐且不越界的元素偏移，qi、qo 已初始化。按①到⑤填 5 个函数或成员名，实现 Y=3X。相同编号填同一个名称。auto u=qi.①<float>(); ②(u,X[p],T); qi.EnQue(u); auto a=qi.③<float>(); auto r=qo.①<float>(); ④(r,a,3.0f,T); qo.EnQue(r); qi.⑤(a); auto b=qo.③<float>(); ②(Y[p],b,T); qo.⑤(b);", "answer": "① AllocTensor，申请输入缓冲\n② DataCopy，从全局视图向局部搬入\n③ DeQue，领取已就绪输入\n④ Muls，对局部输入执行标量乘法\n⑤ FreeTensor，归还输出缓冲"}

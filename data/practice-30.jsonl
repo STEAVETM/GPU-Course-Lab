@@ -1,0 +1,30 @@
+{"question": "【单选】h 和 d 分别是主机和显存中的 float 指针，float 占 4 B。要将 d 的下标 7 到 15（含）复制到 h[2] 起，调用 cudaMemcpy 时前三个实参依次是什么？\nA. d+7, h+2, 36\nB. h+8, d+28, 9\nC. h+2, d+7, 36\nD. h+2, d+7, 32", "answer": "C"}
+{"question": "【单选】两次启动各有两个 CUDA block，第一次每块 49 个线程，第二次每块 97 个线程。warp 宽度 32，每块独立分束，两次累计共有多少个 warp？\nA. 10\nB. 12\nC. 11\nD. 14", "answer": "B"}
+{"question": "【单选】用三个 128 线程块给 259 项数据做 i<259 的边界检查，i 为零基全局下标。每束 32 个线程，有几束的全部线程都不满足条件？\nA. 0\nB. 1\nC. 4\nD. 3", "answer": "D"}
+{"question": "【单选】一张宽 321、高 118 的图像用 blockDim=(20,8,1) 处理，x 对应列，一个线程负责一个像素。最小 gridDim 的前两项是什么？\nA. (17,15)\nB. (16,15)\nC. (15,17)\nD. (17,14)", "answer": "A"}
+{"question": "【单选】一幅 float 图像每行有 21 项有效数据，实际 pitch 为 112 B。float 占 4 B，用 float* base 访问零基第 5 行第 6 列时，base 的元素下标是多少？\nA. 111\nB. 566\nC. 146\nD. 584", "answer": "C"}
+{"question": "【单选】一次加载有 12 个活跃线程，连续读取 12 个 float，每项 4 B。首地址位于 32 B 扇区内偏移 20 B 处。共触及几个不同扇区？\nA. 2\nB. 3\nC. 4\nD. 12", "answer": "B"}
+{"question": "【单选】设矩阵乘的一个 Triton program 负责 32 行 64 列输出，沿 K 方向内部循环。矩阵形状为 91×137 与 137×203，边界用 mask。最少要多少个 program？\nA. 9\nB. 18\nC. 15\nD. 12", "answer": "D"}
+{"question": "【单选】blockDim=(8,8,1)，x 变化最快，warp 宽度 32。只有一个块执行 if(threadIdx.y==4) 的双路径代码，按谓词判断有几束出现混合取值？\nA. 1\nB. 0\nC. 2\nD. 4", "answer": "A"}
+{"question": "【单选】16 个 bank 按字地址对 16 取余映射。16 个线程分别读取字下标 3+6t，t 从 0 到 15。每 bank 单端口，最大冲突度是多少？\nA. 1 路\nB. 6 路\nC. 2 路\nD. 8 路", "answer": "C"}
+{"question": "【单选】一批数据串行上传 6 ms、计算 9 ms、下载 3 ms。只把两次传输各加速 3 倍，计算不变。整批加速比是多少？\nA. 3 倍\nB. 1.5 倍\nC. 2 倍\nD. 1.2 倍", "answer": "B"}
+{"question": "【单选】Ascend C 核内已取 b=GetBlockIdx()，每块处理 320 个 float，x 是整段 GM 起点。绑定这块的 GlobalTensor<float> 时，传给 SetGlobalBuffer 的元素指针应为哪项？\nA. (__gm__ float*)x + b\nB. (__gm__ float*)x + 320\nC. (__gm__ float*)x + b*1280\nD. (__gm__ float*)x + b*320", "answer": "D"}
+{"question": "【单选】Ascend C 的 CopyOut 已执行 auto t=qo.DeQue<float>() 并用 DataCopy 把 t 写至 GM。由本次消费者归还缓冲，接下来应调用什么？\nA. qo.FreeTensor(t)\nB. qo.EnQue(t)\nC. qo.AllocTensor<float>()\nD. qi.FreeTensor(t)", "answer": "A"}
+{"question": "【单选】已使用 AscendC 命名空间。a、r 是等长的 float 局部张量，n 为有效项数。只需一条语句把 a 的各项乘 3.0f 写到 r，哪项合适？\nA. Add(r,a,3.0f,n)\nB. Muls(a,r,3.0f,n)\nC. Muls(r,a,3.0f,n)\nD. Muls(r,3.0f,a,n)", "answer": "C"}
+{"question": "【单选】为一个 Ascend C 输入队列执行 pipe.InitBuffer(q,2,96*sizeof(float))。按 float 为 4 B 且无额外开销计算，它一共申请多少字节的缓冲区？\nA. 384\nB. 768\nC. 192\nD. 1536", "answer": "B"}
+{"question": "【单选】Ascend C 的 X 已绑定到本逻辑块在整段输入中的起点 1536。每轮 48 个元素，轮号从 0 开始。第 7 号轮从哪个 X 下标读取？\nA. X[1872]\nB. X[7]\nC. X[288]\nD. X[336]", "answer": "D"}
+{"question": "【多选】一个 CUDA 块循环装载并复用同一片共享内存。不同线程负责写入与读取，尾块部分线程没有有效输出。哪些安排正确？\nA. 装载完成后全块同步再交叉读取\nB. 无有效输出的线程可以跳过本轮所有块级屏障\nC. 复用前必须确保其他线程已完成本轮读取\nD. 只让有效输出线程写回结果，块级屏障仍由全块共同执行", "answer": "ACD"}
+{"question": "【多选】主机数组 host 和设备数组 dev 都有 40 个 uint32_t，元素为 4 B。目标是把 host[6] 起连续 5 项传给 dev[1] 起。哪些参数正确？\nA. 第一个参数为 host+6\nB. 第二个参数为 host+6\nC. 第三个参数为 5\nD. 第四个参数为 cudaMemcpyHostToDevice", "answer": "BD"}
+{"question": "【多选】矩阵乘的公共维为 50，沿公共维每段处理 12 项，固定循环遍历段内所有位置。末段无效槽用零填充。哪些说法成立？\nA. 共需 5 段\nB. 每个输出的末段有 2 项有效乘积\nC. 左右输入无效槽均可用零填充\nD. 仅计算前 4 段就能精确得到任意输入的乘积", "answer": "ABC"}
+{"question": "【多选】某同学把归约顺序改变后观察到最后几位不同。哪些解释合理？\nA. 小数与大数相加时，小量可能在对阶舍入中丢失\nB. 所有有限浮点加法都严格结合\nC. 相同输入改变加法分组可能得到不同舍入结果\nD. BF16 的指数位多就能保证任意小增量都被保留", "answer": "AC"}
+{"question": "【多选】4 批任务依次上传、计算、下载，各阶段每批耗时 2、7、4 ms。三种资源相互独立，缓冲充分，批间理想流水且同一批有先后依赖。哪些判断成立？\nA. 第一批在 7 ms 时完成全部阶段\nB. 串行耗时 52 ms\nC. 稳态相邻完成间隔为 7 ms\nD. 理想流水总耗时 34 ms", "answer": "BCD"}
+{"question": "【多选】Ascend C 的输入队列 qIn 和输出队列 qOut 已初始化。按 CopyIn、Compute、CopyOut 三阶段约定，哪些语句和阶段匹配？\nA. CopyIn 把装好的局部输入交给 qIn.EnQue\nB. Compute 使用 qIn.DeQue<float>() 领取输入\nC. CopyOut 用 qOut.AllocTensor<float>() 领取刚算好的输出\nD. Compute 在输入最后一次使用之后通过 qIn.FreeTensor 归还输入", "answer": "ABD"}
+{"question": "【多选】Ascend C 对 69 个 float 按 32 B 分组，float 为 4 B。把组均分到 4 核，余组按核号从小到大各加一组。没有额外 GM 填充。哪些结论成立？\nA. 一共需规划 9 组\nB. 最后一核可直接写满 16 个 float\nC. 逻辑块 0 获得 3 组\nD. 最后一核起点为 56，只有 13 个有效元素", "answer": "ACD"}
+{"question": "【多选】二维 float 矩阵宽 33，行跨度 160 B，元素大小 4 B。下标从 0 开始。哪些说法正确？\nA. 相邻两行的首元素只差 33 个 float\nB. 每行含 28 B 填充\nC. 第 2 行第 1 列的字节偏移是 324\nD. 使用 float 指针时直接加 160 就是移动一行", "answer": "BC"}
+{"question": "【简答】Ascend C 已使用 AscendC 命名空间。输入 a 已出队，输出 r 已申请，n 个 float，目标 r=−0.5a。用 Muls 写出一行计算代码。", "answer": "Muls(r,a,-0.5f,n);"}
+{"question": "【简答】Ascend C 的局部张量 u 保存第一路，v 保存第二路，结果 z 要按第一路减第二路计算，共 T 项。请写出带 AscendC 命名空间的一行调用。", "answer": "AscendC::Sub(z,u,v,T);"}
+{"question": "【简答】已使用 AscendC 命名空间，局部张量 tmp 已从 qi 分配，X 是绑定完毕的 GM 视图。由元素偏移 j 开始搬入 64 个对齐的 float，随后入队。按顺序给出两句。", "answer": "DataCopy(tmp,X[j],64);qi.EnQue(tmp);"}
+{"question": "【简答】n 为正整数，块大小固定 192，按一线程一元素启动。只用整数除法和加减法写出避免 n+191 溢出的等价式。", "answer": "1+(n-1)/192"}
+{"question": "【简答】CUDA 一维核按全局下标 i 处理 n 项，n、启动索引乘积可用 int 表示。输入和输出互不重叠，输出定义为 y[i]=x[n-1-i]+x[i]。写出含 i 定义和越界保护的两句核内代码。", "answer": "if (i < n) y[i] = x[n-1-i] + x[i];"}
+{"question": "【简答】一个 GEMM 的 M、N、K 分别为 512、1000、125，耗时 0.08 ms，按 2MNK 估算。用十进制 TFLOP/s 报告吞吐率。", "answer": "1.6 TFLOP/s"}
+{"question": "【简答】有人说“pitch 是 96，float 四字节，零基第 3 行第 2 列的字节偏移是多少”。没有说明 96 的单位。假定矩阵宽 20 个元素，两种行距都可行，应怎样回复？", "answer": "若 96 表示字节，偏移是 296 B；若 96 表示 float 元素数，偏移是 1160 B。须先确认单位。"}

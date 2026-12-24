@@ -1,0 +1,40 @@
+{"question": "【单选】CUDA 代码\ndim3 threads(16, 4); dim3 cells(9, 7);\nshade<<<cells, threads>>>(img);\n整个 grid 包含多少个 block？\nA. 28\nB. 63\nC. 144\nD. 64", "answer": "B"}
+{"question": "【单选】CUDA 代码\ndim3 threads(32, 2); dim3 cells(4, 3);\nshade<<<cells, threads>>>(img);\n所有块合计启动多少个线程？\nA. 768\nB. 769\nC. 128\nD. 6", "answer": "A"}
+{"question": "CUDA 代码\ndim3 threads(8, 8); dim3 cells(7, 5);\nshade<<<cells, threads>>>(img);\n每个 block 里有几个线程？", "answer": "64"}
+{"question": "【单选】CUDA 代码\ndim3 threads(12, 4); dim3 cells(8, 2);\nshade<<<cells, threads>>>(img);\n问线程块总数。\nA. 96\nB. 16\nC. 17\nD. 8", "answer": "B"}
+{"question": "【单选】下面 CUDA 代码中，总下标等于 147 的线程实际执行几次循环体？\n__global__ void sweep(float* a, int len) {\n int pos=blockIdx.x*blockDim.x+threadIdx.x;\n int jump=gridDim.x*blockDim.x;\n for(int j=pos;j<len;j+=jump) a[j]=2.f*a[j];\n}\nsweep<<<5,32>>>(p,958);\nA. 5\nB. 8\nC. 7\nD. 6", "answer": "D"}
+{"question": "【单选】下面 CUDA 代码中，总下标等于 8 的线程实际执行几次循环体？\n__global__ void sweep(float* a, int len) {\n int pos=blockIdx.x*blockDim.x+threadIdx.x;\n int jump=gridDim.x*blockDim.x;\n for(int j=pos;j<len;j+=jump) a[j]=2.f*a[j];\n}\nsweep<<<3,64>>>(p,1247);\nA. 6\nB. 8\nC. 9\nD. 7", "answer": "D"}
+{"question": "【单选】下面 CUDA 代码中，总下标等于 125 的线程实际执行几次循环体？\n__global__ void sweep(float* a, int len) {\n int pos=blockIdx.x*blockDim.x+threadIdx.x;\n int jump=gridDim.x*blockDim.x;\n for(int j=pos;j<len;j+=jump) a[j]=2.f*a[j];\n}\nsweep<<<4,48>>>(p,509);\nA. 1\nB. 4\nC. 2\nD. 3", "answer": "C"}
+{"question": "【单选】下面 CUDA 代码中，总下标等于 12 的线程实际执行几次循环体？\n__global__ void sweep(float* a, int len) {\n int pos=blockIdx.x*blockDim.x+threadIdx.x;\n int jump=gridDim.x*blockDim.x;\n for(int j=pos;j<len;j+=jump) a[j]=2.f*a[j];\n}\nsweep<<<6,16>>>(p,590);\nA. 6\nB. 8\nC. 7\nD. 9", "answer": "C"}
+{"question": "【单选】CUDA 每个线程管一个像素。图像宽 91 高 58，blockDim=(16,16,1)，二维最小网格，右下角的 block 中有多少有效线程？\nA. 110\nB. 160\nC. 256\nD. 176", "answer": "A"}
+{"question": "CUDA 每个线程管一个像素。图像宽 129 高 77，blockDim=(32,4,1)，二维最小网格，右下角的 block 中有多少有效线程？", "answer": "1"}
+{"question": "【单选】CUDA 每个线程管一个像素。图像宽 65 高 83，blockDim=(8,8,1)，二维最小网格，右下角的 block 中有多少有效线程？\nA. 64\nB. 24\nC. 8\nD. 3", "answer": "D"}
+{"question": "【单选】CUDA 每个线程管一个像素。图像宽 74 高 43，blockDim=(12,5,1)，二维最小网格，右下角的 block 中有多少有效线程？\nA. 6\nB. 10\nC. 60\nD. 36", "answer": "A"}
+{"question": "【单选】CUDA 一个完整 warp，32 个 bank，每个每拍服务一个不同字。以下代码中只看 v 的那条共享读取，需要几轮服务？\n__shared__ float buf[32][32];\nint lane=threadIdx.x;\nint k=(lane*3+5)&31;\nfloat v=buf[lane][k];\n假定 blockDim.x=32。\nA. 1\nB. 4\nC. 2\nD. 8", "answer": "A"}
+{"question": "【单选】CUDA 一个完整 warp，32 个 bank，每个每拍服务一个不同字。以下代码中只看 v 的那条共享读取，需要几轮服务？\n__shared__ float buf[32][36];\nint lane=threadIdx.x;\nint k=(lane*2+5)&31;\nfloat v=buf[lane][k];\n假定 blockDim.x=32。\nA. 1\nB. 2\nC. 4\nD. 8", "answer": "B"}
+{"question": "【单选】CUDA 一个完整 warp，32 个 bank，每个每拍服务一个不同字。以下代码中只看 v 的那条共享读取，需要几轮服务？\n__shared__ float buf[32][35];\nint lane=threadIdx.x;\nint k=(lane*1+5)&31;\nfloat v=buf[lane][k];\n假定 blockDim.x=32。\nA. 4\nB. 8\nC. 2\nD. 1", "answer": "A"}
+{"question": "【单选】CUDA 一个完整 warp，32 个 bank，每个每拍服务一个不同字。以下代码中只看 v 的那条共享读取，需要几轮服务？\n__shared__ float buf[32][38];\nint lane=threadIdx.x;\nint k=(lane*6+5)&31;\nfloat v=buf[lane][k];\n假定 blockDim.x=32。\nA. 2\nB. 4\nC. 8\nD. 1", "answer": "B"}
+{"question": "【单选】CUDA 的 32 个 lane 同时读 float 数组，首址 32 B 对齐，lane t 读 x[2*t]，元素为 4 B，按每扇区 32 B 计。会碰几个不同扇区？\nA. 4\nB. 8\nC. 32\nD. 7", "answer": "B"}
+{"question": "【单选】CUDA 的 32 个 lane 同时读 float 数组，首址 32 B 对齐，lane t 读 x[5*t]，元素为 4 B，按每扇区 32 B 计。会碰几个不同扇区？\nA. 19\nB. 4\nC. 20\nD. 32", "answer": "C"}
+{"question": "【单选】CUDA 的 32 个 lane 同时读 float 数组，首址 32 B 对齐，lane t 读 x[6*t]，元素为 4 B，按每扇区 32 B 计。会碰几个不同扇区？\nA. 23\nB. 24\nC. 4\nD. 32", "answer": "B"}
+{"question": "【单选】CUDA 的 32 个 lane 同时读 float 数组，首址 32 B 对齐，lane t 读 x[7*t]，元素为 4 B，按每扇区 32 B 计。会碰几个不同扇区？\nA. 32\nB. 27\nC. 28\nD. 4", "answer": "C"}
+{"question": "【单选】CUDA 块形状 (8,3,4)，threadIdx=(4,1,3)。每束 32，x 最快，该线程在自己 warp 内的 lane 号是多少？\nA. 20\nB. 21\nC. 2\nD. 84", "answer": "A"}
+{"question": "【单选】CUDA 块形状 (13,7,2)，threadIdx=(8,1,1)。每束 32，x 最快，该线程在自己 warp 内的 lane 号是多少？\nA. 112\nB. 17\nC. 16\nD. 3", "answer": "C"}
+{"question": "【单选】CUDA 块形状 (9,4,3)，threadIdx=(1,2,2)。每束 32，x 最快，该线程在自己 warp 内的 lane 号是多少？\nA. 27\nB. 2\nC. 91\nD. 28", "answer": "A"}
+{"question": "【单选】CUDA 块形状 (11,5,4)，threadIdx=(6,2,2)。每束 32，x 最快，该线程在自己 warp 内的 lane 号是多少？\nA. 138\nB. 10\nC. 11\nD. 4", "answer": "B"}
+{"question": "CUDA 仅查看当前线程最后错误，保留错误记录，填函数名。cudaError_t s = ____();", "answer": "cudaPeekAtLastError"}
+{"question": "CUDA 要在流 read 中等待事件 ready 完成，补齐函数名。____(read,ready,0);", "answer": "cudaStreamWaitEvent"}
+{"question": "CUDA 两个地址均在设备端，cudaMemcpy(b,a,n,____) 应填哪个显式拷贝方向枚举？", "answer": "cudaMemcpyDeviceToDevice"}
+{"question": "CUDA 要在 compute 流中记录已创建的事件 end，填函数名。____(end,compute);", "answer": "cudaEventRecord"}
+{"question": "CUDA 返回错误码的可读描述文本，const char *msg=____(rc); rc 为 cudaError_t。仅填函数名。", "answer": "cudaGetErrorString"}
+{"question": "CUDA 获取并重置最后一次错误状态，补函数名。cudaError_t code=____();", "answer": "cudaGetLastError"}
+{"question": "CUDA 主机端为二维设备数组申请带行距的存储。填函数名 ____( &p, &pitch, cols*sizeof(float), rows );", "answer": "cudaMallocPitch"}
+{"question": "CUDA 显式等待流 queue 中先前提交的工作结束再让 CPU 继续。____(queue); 只填函数名。", "answer": "cudaStreamSynchronize"}
+{"question": "Ascend C 给输出队列申请一份空闲 float 缓冲，补成员名。auto v = qOut.____<float>();", "answer": "AllocTensor"}
+{"question": "Ascend C 释放已取出且消费结束的输入，补成员名。srcQ.____(tile);", "answer": "FreeTensor"}
+{"question": "Ascend C 将已算好的张量压入输出队列，补成员名。outbound.____(sum);", "answer": "EnQue"}
+{"question": "Ascend C 将每个局部元素加上标量 2.5f，补函数名。____(dst,src,2.5f,n);", "answer": "Adds"}
+{"question": "Ascend C 计算输入的逐元素平方根，填函数名。____(dst,src,n);", "answer": "Sqrt"}
+{"question": "AscendCL 已有流 h，等待流完成。填接口名。____(h);", "answer": "aclrtSynchronizeStream"}
+{"question": "AscendCL 流 stream 不再使用，补充销毁流的接口名。____(stream);", "answer": "aclrtDestroyStream"}
+{"question": "Ascend C 从输入队列领取就绪的向量，填成员名。auto t = inputQueue.____<half>();", "answer": "DeQue"}
