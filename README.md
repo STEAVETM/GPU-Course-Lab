@@ -4,6 +4,12 @@
 
 ![问答流程](docs/architecture.png)
 
+## 2026 秋季期末考纲与模拟卷
+
+[考纲与题量分布](testsuites/scope50/outline.md) · [纯题面](testsuites/scope50/questions.md) · [答案解析](testsuites/scope50/answers.md) · [逐题对照](testsuites/scope50/review.md) · [下载完整 ZIP](https://raw.githubusercontent.com/STEAVETM/GPU-Course-Lab/main/testsuites/scope50/scope50.zip)
+
+模拟卷依据教师公布的范围自编，含 45 道单选和 5 道多选。每题 2 分，多选须全部选对。自动评测可读取[标注数据](testsuites/scope50/paper.jsonl)，只将题干和选项提交给模型。
+
 ## 快速开始
 
 使用 Python 3.10 或以上版本，在仓库根目录执行。示例只使用标准库。

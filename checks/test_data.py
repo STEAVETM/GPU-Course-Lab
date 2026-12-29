@@ -27,7 +27,7 @@ class Datasets(unittest.TestCase):
         self.assertEqual(sum(1 for f in sources if f.name.startswith('suite-') for _ in rows(f)),600)
 
     def test_papers(self):
-        expected={'simple':100,'hard':300,'cuda':30}
+        expected={'simple':100,'hard':300,'cuda':30,'scope50':50}
         past_count=0
         found=set()
         for f in Path('testsuites').glob('*/paper.jsonl'):
@@ -55,3 +55,14 @@ class Datasets(unittest.TestCase):
                             self.assertIn(key,q)
         self.assertTrue(found.issuperset(expected))
         self.assertEqual(past_count,171)
+
+    def test_scope50(self):
+        paper=list(rows(Path('testsuites/scope50/paper.jsonl')))
+        self.assertEqual(sum(q['points'] for q in paper),100)
+        for i,q in enumerate(paper,1):
+            self.assertEqual(q['id'],f'F{i:02}')
+            self.assertEqual(q['kind'],'单选' if i<=45 else '多选')
+            self.assertEqual(len(q['options']),4)
+            self.assertRegex(q['answer'],r'^[ABCD]+$')
+            self.assertEqual(q['answer'],''.join(sorted(set(q['answer']))))
+            self.assertEqual(len(q['answer'])==1,i<=45)
