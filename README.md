@@ -10,6 +10,10 @@
 
 模拟卷依据教师公布的范围自编，含 45 道单选和 5 道多选。每题 2 分，多选须全部选对。自动评测可读取[标注数据](testsuites/scope50/paper.jsonl)，只将题干和选项提交给模型。
 
+## 完整答题系统
+
+[完整架构、工具、带解析题库、逐页研读与部署说明](full/README.md) · [研读资料与题库](full/corpus)。下面的快速开始适用于简易演示。
+
 ## 快速开始
 
 使用 Python 3.10 或以上版本，在仓库根目录执行。示例只使用标准库。
@@ -81,6 +85,6 @@ python -B -m unittest discover -s checks -v
 
 ## 使用许可
 
-原创程序（app 与 checks）按 [GNU Affero General Public License 第三版](LICENSE) 授权，SPDX 标识为 AGPL-3.0-only。该许可获 [OSI 认可](https://opensource.org/license/agpl-3-0)，允许商业使用。通过网络向用户提供修改后的程序时，应按许可证向相应用户提供获取对应源代码的机会。
+原创程序（app、checks 和 full 的原创程序）按 [GNU Affero General Public License 第三版](LICENSE) 授权，SPDX 标识为 AGPL-3.0-only。该许可获 [OSI 认可](https://opensource.org/license/agpl-3-0)，允许商业使用。通过网络向用户提供修改后的程序时，应按许可证向相应用户提供获取对应源代码的机会。
 
 数据文件不在上述软件授权范围内。第三方题目、课程内容和往年试题的相关权利归各自权利人。对于整理者有权授权的原创题目、解析和编排，仅许可非商用学习和研究，请保留来源。使用其他内容须另行确认权限。往年卷为整理修复版，推定内容与参考答案均不代表教师或学校的正式认定。

@@ -1,0 +1,8 @@
+/tmp/
+/output/
+/tools/cudacheck/nvrtc/
+*.pdf
+*.onnx
+*.npy
+*.safetensors
+*.gguf

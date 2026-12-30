@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUDA 核函数模拟器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#173149;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1220px;margin:auto;padding:26px 3vw}header,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:17px}p,summary{color:#486078}small{font-size:13px;color:#08766b;font-weight:700}.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;margin:20px 0}section,details{min-width:0;border:1px solid #d4e0e6;background:white;border-radius:14px;padding:18px}label{display:block;font-weight:600;margin-top:12px}textarea,input,select,button{font:inherit;border:1px solid #bdcdd4;border-radius:7px;padding:8px 11px;color:inherit;background:white}textarea,input,pre{font:14px/1.6 Consolas,monospace;width:100%}textarea{resize:vertical;display:block}#src{white-space:pre;background:#132b41;color:#e4f7fa;tab-size:2;padding:14px}button{background:#086c61;color:white;font-weight:bold;cursor:pointer;border:0;min-width:124px}button:disabled{opacity:.56}summary{cursor:pointer}nav{margin-top:16px}.pair{display:grid;gap:12px;grid-template-columns:1fr 1fr}pre{background:#eff5f6;padding:12px;white-space:pre-wrap;word-break:break-word;max-height:230px;overflow:auto;border-radius:7px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:12px 0 20px}.stats div{font-size:13px;color:#456175;padding:8px;background:#f3f7fa;border-radius:6px}.stats strong{display:block;font-size:19px;color:#183d52}.scroll{max-height:310px;overflow:auto;margin-top:10px}table{border-collapse:collapse;font:13px/1.6 Consolas,monospace;width:100%;white-space:nowrap}td,th{text-align:left;padding:5px;border-bottom:1px solid #deeaef}th{background:#dcebef;position:sticky;top:0}#status{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}.err{color:#ad3327}details p{margin-top:10px}select{max-width:100%}@media(max-width:800px){.layout{grid-template-columns:1fr}section{padding:14px}main{padding:16px 10px}}
+</style></head>
+<body><main>
+<header><div><small>GPU 架构与编程 · 离线实验</small><h1>CUDA 核函数模拟器</h1></div><select id="example" aria-label="加载示例"><option>向量缩放</option><option>共享内存反转</option><option>尾块越界诊断</option><option>二维索引</option></select></header>
+<p>输入一个核函数，按参数名配置数据。模拟结果用于检查逻辑，无法推算真实 GPU 耗时。</p>
+<div class="layout"><section>
+<h2>核函数与启动配置</h2>
+<label for="src">CUDA C 子集</label><textarea rows="10" id="src" spellcheck="false" maxlength="12000"></textarea>
+<div class="pair"><label>网格 grid<input id="grid"></label><label>线程块 block<input id="block"></label></div>
+<label>标量参数 scalars<input id="scalars" spellcheck="false"></label>
+<label>缓冲区 buffers<textarea id="buffers" rows="3" spellcheck="false"></textarea></label>
+<p>使用 JSON。数组给出初值，正整数表示全零数组的长度。</p>
+<nav><span>Ctrl + Enter 运行</span><button id="check">仅检查语法</button><button id="run">运行模拟</button></nav>
+</section><section>
+<h2>运行结果</h2><p id="status" role="status">点击运行模拟，查看输出和线程访问顺序。</p>
+<div id="result" hidden><h2 id="bufTitle">结束时的缓冲区</h2><pre id="output"></pre>
+<h2>模拟统计</h2><div class="stats" id="stats"></div>
+<h2 id="traceTitle">访存轨迹</h2><div class="scroll"><table><thead><tr><th>步</th><th>束</th><th>lane</th><th>行</th><th>空间</th><th>操作</th><th>位置</th></tr></thead><tbody id="events"></tbody></table></div></div>
+</section></div>
+<details><summary>支持哪些语法？如何理解统计？</summary>
+<p>输入单个 __global__ void 核函数。支持 int、float、同名绑定的一维指针数组、分支、循环、顶层定长 __shared__ 数组及 __syncthreads()。支持 int 数组 atomicAdd、整数右移及二维静态共享数组。不支持主机代码、预处理指令、指针运算和 shuffle。</p>
+<p>EasyInfra 解释器以 JavaScript 双精度计算 float，共享数组初值为零。按同束同逻辑步统计 32 B 全局访存段和 32 个共享存储体的冲突。逻辑步与硬件时钟不同，运行成功也无法排除并发竞争。</p>
+<p>每块最多 1024 线程，总计最多 4096 线程。全局缓冲区合计最多 16384 项，共享数组合计最多 16384 项。最多显示 256 条访问。运行有逻辑步上限，超时 4 秒终止。</p>
+</details>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const samples=[
+['__global__ void scale(float* A, float* B, int n) {\n  int i = blockIdx.x * blockDim.x + threadIdx.x;\n  if (i < n) B[i] = 3 * A[i];\n}',[1],[4],{n:4},{A:[1,2,3,4],B:4}],
+['__global__ void reverse(int* A, int* B) {\n  __shared__ int s[8];\n  int i = threadIdx.x;\n  s[i] = A[i];\n  __syncthreads();\n  B[i] = s[7-i];\n}',[1],[8],{},{A:[1,2,3,4,5,6,7,8],B:8}],
+['__global__ void copy(int* A, int* B, int n) {\n  int i = blockIdx.x * blockDim.x + threadIdx.x;\n  // Try i < n\n  if (i <= n) B[i] = A[i];\n}',[2],[4],{n:5},{A:[2,4,6,8,10],B:5}],
+['__global__ void label(int* B, int w) {\n  int x = blockIdx.x * blockDim.x + threadIdx.x;\n  int y = blockIdx.y * blockDim.y + threadIdx.y;\n  B[y*w+x] = y*10+x;\n}',[2,1],[3,2],{w:6},{B:12}]
+];
+const keys=['grid','block','scalars','buffers'];
+const labels={threads:'线程数',warps:'线程束',maxSteps:'最大逻辑步',globalReads:'全局读',globalWrites:'全局写',globalTransactions:'全局事务',sharedReads:'共享读',sharedWrites:'共享写',bankConflicts:'存储体冲突',syncBarriers:'块同步',divergentBranches:'分歧分支'};
+function state(text,error=false){$('status').textContent=text;$('status').className=error?'err':'';}
+let revision=0;
+function dirty(){revision++;$('result').hidden=true;state('输入已更新，请运行模拟。')}
+function load(){
+  const s=samples[$('example').selectedIndex];
+  $('src').value=s[0];keys.forEach((k,i)=>$(k).value=JSON.stringify(s[i+1]));
+  dirty();
+}
+$('example').onchange=load;load();
+for(const k of ['src',...keys])$(k).oninput=dirty;
+function show(r){
+  const e=r.error;
+  if(!r.ok) state([e?.line?'第 '+e.line+' 行'+(e.col?'第 '+e.col+' 列':''):'',e?.message||String(e||'请求失败'),e?.thread?JSON.stringify(e.thread):''].filter(Boolean).join('\n'),true);
+  else state('模拟完成 '+(r.warning||''));
+  $('result').hidden=!r.stats;
+  if(!r.stats)return;
+  $('output').hidden=$('bufTitle').hidden=!r.ok;
+  $('output').textContent=Object.entries(r.buffers||{}).map(([k,v])=>k+' = '+JSON.stringify(v)).join('\n')||'无全局缓冲区';
+  $('stats').replaceChildren();
+  for(const [k,v] of Object.entries(r.stats)){
+    const cell=document.createElement('div'),num=document.createElement('strong');
+    cell.textContent=labels[k]||k;num.textContent=v;cell.append(num);$('stats').append(cell);
+  }
+  $('events').replaceChildren();
+  $('traceTitle').textContent='访存轨迹'+(r.traceTruncated?'（前 256 条）':'');
+  for(const a of r.accesses||[]){
+    const tr=$('events').insertRow();
+    for(const v of [a.step,a.warpId,a.laneId,a.line,a.space==='global'?'全局':'共享',a.kind==='read'?'读':'写',a.buffer+'['+a.index+']'])tr.insertCell().textContent=v;
+  }
+}
+$('check').onclick=async()=>{
+  const rev=revision;
+  $('result').hidden=true;
+  $('check').disabled=$('run').disabled=true;
+  state('正在编译，不执行代码…');
+  try{
+   const r=await fetch('/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:$('src').value})});
+   const v=await r.json();
+   if(rev===revision)state((v.compiler||'编译器')+' · '+(v.ok?'语法通过，未运行。':v.status||'检查失败')+' '+(v.diagnostics||v.error||''),!v.ok);
+  }catch{state('本机编译服务不可用。',true)}
+  finally{$('check').disabled=$('run').disabled=false}
+ };
+async function run(){
+  if($('run').disabled)return;
+  const rev=revision,p={source:$('src').value};
+  $('result').hidden=true;
+  for(const k of keys){
+    try{p[k]=JSON.parse($(k).value)}catch{state(k+' 的 JSON 格式有误',true);$(k).focus();return}
+  }
+  $('check').disabled=$('run').disabled=true;state('正在模拟…');
+  try{
+    const response=await fetch('/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});
+    const data=await response.json();if(rev===revision)show(data);
+  }catch{if(rev===revision)state('无法获取模拟结果，请通过本地答题服务打开本页。',true)}
+  finally{$('check').disabled=$('run').disabled=false}
+}
+$('run').onclick=run;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run()}});
+</script></body></html>
